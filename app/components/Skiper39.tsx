@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @typescript-eslint/no-explicit-any, react-hooks/exhaustive-deps */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
@@ -67,7 +67,7 @@ export function CrowdCanvas({
     };
 
     const normalWalk = ({ peep, props }: { peep: any; props: any }) => {
-      const { startX, startY, endX } = props;
+      const { startY, endX } = props;
       const xDuration = 10;
       const yDuration = 0.25;
 
@@ -165,6 +165,8 @@ export function CrowdCanvas({
     // MAIN
     const img = document.createElement("img");
     img.decoding = "async";
+    // Decorative background sprite — never compete with the LCP element.
+    img.fetchPriority = "low";
     const stage = { width: 0, height: 0 };
 
     const allPeeps: Peep[] = [];
