@@ -131,7 +131,7 @@ export default function GalleryPage() {
             <ThemeToggle />
             <Link
               href="/#contact"
-              className="rounded-full bg-[#171717] px-4 py-3 text-xs text-white transition hover:bg-[#C9A87C] dark:bg-[#C9A87C] dark:hover:bg-[#B08D57] sm:px-5 sm:text-sm"
+              className="hidden rounded-full bg-[#171717] px-4 py-3 text-xs text-white transition hover:bg-[#C9A87C] dark:bg-[#C9A87C] dark:hover:bg-[#B08D57] sm:inline-flex sm:px-5 sm:text-sm"
             >
               Hubungi Kami
               <ArrowUpRight className="ml-2 inline" size={15} />
@@ -175,7 +175,7 @@ export default function GalleryPage() {
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
             Galeri / Dokumentasi
           </p>
-          <h1 className="max-w-4xl text-5xl font-semibold leading-tight">
+          <h1 className="max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
             Momen di balik layar 4GENZ.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
