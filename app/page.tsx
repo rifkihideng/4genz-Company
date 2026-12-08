@@ -143,7 +143,7 @@ export default function Home() {
             <ThemeToggle />
             <a
               href="#contact"
-              className="rounded-full bg-[#171717] px-4 py-3 text-xs text-white transition hover:bg-[#C9A87C] dark:bg-[#C9A87C] dark:hover:bg-[#B08D57] sm:px-5 sm:text-sm"
+              className="hidden rounded-full bg-[#171717] px-4 py-3 text-xs text-white transition hover:bg-[#C9A87C] dark:bg-[#C9A87C] dark:hover:bg-[#B08D57] sm:inline-flex sm:px-5 sm:text-sm"
             >
               Hubungi Kami
               <ArrowUpRight className="ml-2 inline" size={15} />

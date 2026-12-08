@@ -118,7 +118,7 @@ export default function CompanyProfilePage() {
             <ThemeToggle />
             <Link
               href="/#contact"
-              className="rounded-full bg-[#171717] px-4 py-3 text-xs text-white transition hover:bg-[#C9A87C] dark:bg-[#C9A87C] dark:hover:bg-[#B08D57] sm:px-5 sm:text-sm"
+              className="hidden rounded-full bg-[#171717] px-4 py-3 text-xs text-white transition hover:bg-[#C9A87C] dark:bg-[#C9A87C] dark:hover:bg-[#B08D57] sm:inline-flex sm:px-5 sm:text-sm"
             >
               Hubungi Kami
               <ArrowUpRight className="ml-2 inline" size={15} />
@@ -159,7 +159,7 @@ export default function CompanyProfilePage() {
       {/* PAGE HEADER */}
       <section className="bg-white px-5 py-16 dark:bg-[#14141A] sm:px-8 sm:py-20 lg:px-10 lg:py-24">
         <Reveal className="mx-auto max-w-[1280px]">
-          <h1 className="max-w-4xl text-5xl font-semibold leading-tight">
+          <h1 className="max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
             Generasi baru pemikir, pembangun, dan pemecah masalah.
           </h1>
         </Reveal>
