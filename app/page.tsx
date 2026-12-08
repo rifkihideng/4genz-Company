@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Code2, Globe2, Layers3 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -11,6 +11,7 @@ import Testimonials from "./components/Testimonials";
 import Typewriter from "./components/Typewriter";
 import ThemeToggle from "./components/ThemeToggle";
 import { MenuToggle } from "@/components/ui/menu-toggle";
+import { LoadingScreen } from "@/components/ui/loading-screen";
 import { posts } from "@/app/lib/posts";
 
 type CurveColor = "main" | "card" | "dark";
@@ -116,6 +117,13 @@ const faqs = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Tampilkan loader hanya saat halaman pertama kali dimuat.
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 2500);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F8F8F6] text-[#171717] dark:bg-[#0B0B0F] dark:text-[#F5F5F5]">
@@ -531,6 +539,8 @@ export default function Home() {
       </section>
 
       <Footer />
+
+      <LoadingScreen isLoading={isLoading} minDuration={1500} />
     </main>
   );
 }
