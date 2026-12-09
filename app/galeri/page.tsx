@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
 import { Navbar } from "@/components/ui/navbar";
+import { useI18n } from "@/lib/i18n";
 
 type CurveColor = "main" | "card" | "dark";
 
@@ -56,34 +57,35 @@ function SectionCurve({ from, to }: { from: CurveColor; to: CurveColor }) {
 
 const slides = [
   {
-    title: "Dokumentasi 01",
-    caption: "Suasana kerja tim saat sesi pengembangan produk.",
+    titleKey: "gallery.slide1.title",
+    captionKey: "gallery.slide1.caption",
     gradient: "from-[#242A3A] to-[#3A445C]",
   },
   {
-    title: "Dokumentasi 02",
-    caption: "Diskusi desain dan riset pengalaman pengguna.",
+    titleKey: "gallery.slide2.title",
+    captionKey: "gallery.slide2.caption",
     gradient: "from-[#30352E] to-[#4A5540]",
   },
   {
-    title: "Dokumentasi 03",
-    caption: "Sesi kolaborasi lintas tim di studio 4GENZ.",
+    titleKey: "gallery.slide3.title",
+    captionKey: "gallery.slide3.caption",
     gradient: "from-[#4A3B32] to-[#6B5648]",
   },
   {
-    title: "Dokumentasi 04",
-    caption: "Demo produk bersama mitra dan klien.",
+    titleKey: "gallery.slide4.title",
+    captionKey: "gallery.slide4.caption",
     gradient: "from-[#2E3A4A] to-[#4A5F7A]",
   },
   {
-    title: "Dokumentasi 05",
-    caption: "Merayakan peluncuran proyek bersama tim.",
+    titleKey: "gallery.slide5.title",
+    captionKey: "gallery.slide5.caption",
     gradient: "from-[#3A2E4A] to-[#5A4A6B]",
   },
 ];
 
 export default function GalleryPage() {
   const [index, setIndex] = useState(0);
+  const { t } = useI18n();
 
   const prev = () =>
     setIndex((i) => (i === 0 ? slides.length - 1 : i - 1));
@@ -99,15 +101,13 @@ export default function GalleryPage() {
       <section className="bg-white px-5 py-16 dark:bg-[#14141A] sm:px-8 sm:py-20 lg:px-10 lg:py-24">
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-            Galeri / Dokumentasi
+            {t("gallery.label")}
           </p>
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
-            Momen di balik layar 4GENZ.
+            {t("gallery.title")}
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
-            Sekilas dokumentasi kegiatan tim kami — dari sesi kerja hingga
-            peluncuran proyek. Foto-foto di bawah masih placeholder dan bisa
-            diganti dengan dokumentasi asli.
+            {t("gallery.desc")}
           </p>
         </Reveal>
       </section>
@@ -121,7 +121,7 @@ export default function GalleryPage() {
             className="group relative overflow-hidden rounded-3xl border border-black/10 dark:border-white/10"
             role="region"
             aria-roledescription="carousel"
-            aria-label="Galeri dokumentasi 4GENZ"
+            aria-label={t("gallery.aria")}
           >
             <div className="relative aspect-[16/9] w-full sm:aspect-[16/8]">
               <AnimatePresence initial={false} mode="popLayout">
@@ -139,10 +139,10 @@ export default function GalleryPage() {
 
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60 sm:text-xs">
-                      {slides[index].title}
+                      {t(slides[index].titleKey)}
                     </p>
                     <p className="mt-3 max-w-xl text-xl font-medium leading-snug sm:text-3xl">
-                      {slides[index].caption}
+                      {t(slides[index].captionKey)}
                     </p>
                   </div>
                 </motion.div>
@@ -153,7 +153,7 @@ export default function GalleryPage() {
             <button
               type="button"
               onClick={prev}
-              aria-label="Slide sebelumnya"
+              aria-label={t("gallery.prev")}
               className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur transition hover:bg-black/50 sm:left-6"
             >
               <ChevronLeft size={20} />
@@ -161,7 +161,7 @@ export default function GalleryPage() {
             <button
               type="button"
               onClick={next}
-              aria-label="Slide berikutnya"
+              aria-label={t("gallery.next")}
               className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white backdrop-blur transition hover:bg-black/50 sm:right-6"
             >
               <ChevronRight size={20} />
@@ -173,10 +173,10 @@ export default function GalleryPage() {
             <div className="flex items-center gap-2">
               {slides.map((slide, i) => (
                 <button
-                  key={slide.title}
+                  key={slide.titleKey}
                   type="button"
                   onClick={() => setIndex(i)}
-                  aria-label={`Ke slide ${i + 1}`}
+                  aria-label={`${t("gallery.goto")} ${i + 1}`}
                   className={`h-2 rounded-full transition-all duration-300 ${
                     i === index
                       ? "w-8 bg-[#C9A87C]"

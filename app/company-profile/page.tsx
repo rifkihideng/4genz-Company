@@ -2,15 +2,12 @@
 
 import { useId } from "react";
 import Image from "next/image";
-import {
-  Code2,
-  Compass,
-  Palette,
-} from "lucide-react";
+import { Code2, Compass, Palette } from "lucide-react";
 import { motion } from "framer-motion";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
 import { Navbar } from "@/components/ui/navbar";
+import { useI18n } from "@/lib/i18n";
 
 type CurveColor = "main" | "card" | "dark";
 
@@ -55,27 +52,79 @@ function SectionCurve({ from, to }: { from: CurveColor; to: CurveColor }) {
   );
 }
 
-const values = ["Inovasi", "Kolaborasi", "Integritas", "Dampak"];
+const values = [
+  {
+    letter: "I",
+    nameKey: "cp.value.inovasi",
+    descKey: "cp.value.inovasi.desc",
+    behaviors: [
+      { titleKey: "cp.value.inovasi.1", descKey: "cp.value.inovasi.1.desc" },
+      { titleKey: "cp.value.inovasi.2", descKey: "cp.value.inovasi.2.desc" },
+      { titleKey: "cp.value.inovasi.3", descKey: "cp.value.inovasi.3.desc" },
+    ],
+  },
+  {
+    letter: "K",
+    nameKey: "cp.value.kolaborasi",
+    descKey: "cp.value.kolaborasi.desc",
+    behaviors: [
+      { titleKey: "cp.value.kolaborasi.1", descKey: "cp.value.kolaborasi.1.desc" },
+      { titleKey: "cp.value.kolaborasi.2", descKey: "cp.value.kolaborasi.2.desc" },
+      { titleKey: "cp.value.kolaborasi.3", descKey: "cp.value.kolaborasi.3.desc" },
+    ],
+  },
+  {
+    letter: "I",
+    nameKey: "cp.value.integritas",
+    descKey: "cp.value.integritas.desc",
+    behaviors: [
+      { titleKey: "cp.value.integritas.1", descKey: "cp.value.integritas.1.desc" },
+      { titleKey: "cp.value.integritas.2", descKey: "cp.value.integritas.2.desc" },
+      { titleKey: "cp.value.integritas.3", descKey: "cp.value.integritas.3.desc" },
+    ],
+  },
+  {
+    letter: "D",
+    nameKey: "cp.value.dampak",
+    descKey: "cp.value.dampak.desc",
+    behaviors: [
+      { titleKey: "cp.value.dampak.1", descKey: "cp.value.dampak.1.desc" },
+      { titleKey: "cp.value.dampak.2", descKey: "cp.value.dampak.2.desc" },
+      { titleKey: "cp.value.dampak.3", descKey: "cp.value.dampak.3.desc" },
+    ],
+  },
+];
+
+// TODO: Lengkapi dengan milestone berikutnya seiring perusahaan berkembang.
+const history = [
+  {
+    year: "2026",
+    titleKey: "cp.history.2026.title",
+    descKey: "cp.history.2026.desc",
+  },
+];
 
 const team = [
   {
-    role: "Teknik",
-    desc: "Membangun perangkat lunak andal dan skalabel dengan kode yang bersih dan mudah dirawat.",
+    roleKey: "cp.team.teknik",
+    descKey: "cp.team.teknik.desc",
     icon: Code2,
   },
   {
-    role: "Desain",
-    desc: "Merancang antarmuka yang sederhana, mudah digunakan, dan menyenangkan.",
+    roleKey: "cp.team.desain",
+    descKey: "cp.team.desain.desc",
     icon: Palette,
   },
   {
-    role: "Strategi",
-    desc: "Mengubah tujuan bisnis menjadi rencana produk yang jelas dan dapat dieksekusi.",
+    roleKey: "cp.team.strategi",
+    descKey: "cp.team.strategi.desc",
     icon: Compass,
   },
 ];
 
 export default function CompanyProfilePage() {
+  const { t } = useI18n();
+
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F8F8F6] text-[#171717] dark:bg-[#0B0B0F] dark:text-[#F5F5F5]">
       {/* NAVBAR */}
@@ -85,7 +134,7 @@ export default function CompanyProfilePage() {
       <section className="bg-white px-5 py-16 dark:bg-[#14141A] sm:px-8 sm:py-20 lg:px-10 lg:py-24">
         <Reveal className="mx-auto max-w-[1280px]">
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
-            Generasi baru pemikir, pembangun, dan pemecah masalah.
+            {t("cp.header")}
           </h1>
         </Reveal>
       </section>
@@ -121,7 +170,7 @@ export default function CompanyProfilePage() {
                 <span className="h-px w-7 bg-[#C9A87C]" />
               </div>
               <p className="mt-6 text-sm leading-7 text-neutral-500 dark:text-neutral-400">
-                Perusahaan Teknologi Independen
+                {t("cp.role")}
               </p>
             </motion.div>
 
@@ -132,48 +181,120 @@ export default function CompanyProfilePage() {
               transition={{ duration: 0.7, delay: 0.1 }}
             >
               <p className="text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
-                4GENZ adalah tim kecil yang terdiri dari developer dan desainer.
-                Kami membangun perangkat lunak dan website dengan pendekatan
-                sederhana: dengarkan dulu, jaga agar tetap jelas, dan hasilkan
-                karya yang benar-benar digunakan. Tanpa istilah berlebihan —
-                hanya produk yang jujur dan bermanfaat.
+                {t("cp.desc")}
               </p>
 
               <div className="mt-12 grid gap-5 sm:grid-cols-2">
                 <div className="rounded-2xl border border-black/10 p-7 dark:border-white/10">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C]">
-                    Visi
+                    {t("cp.visi")}
                   </p>
                   <p className="mt-4 text-sm leading-8 text-neutral-600 dark:text-neutral-300">
-                    Membangun teknologi yang memberdayakan generasi berikutnya
-                    untuk mewujudkan ide menjadi kenyataan.
+                    {t("cp.visi.desc")}
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-black/10 p-7 dark:border-white/10">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C]">
-                    Misi
+                    {t("cp.misi")}
                   </p>
                   <p className="mt-4 text-sm leading-8 text-neutral-600 dark:text-neutral-300">
-                    Menghadirkan solusi digital yang bermakna melalui
-                    teknologi, kreativitas, dan kolaborasi.
+                    {t("cp.misi.desc")}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-2">
-                {values.map((value) => (
-                  <span
-                    key={value}
-                    className="rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-medium text-neutral-600 dark:border-white/10 dark:bg-[#14141A] dark:text-neutral-300"
-                  >
-                    {value}
-                  </span>
-                ))}
-              </div>
             </motion.div>
           </div>
         </div>
+      </section>
+
+      {/* NILAI-NILAI DASAR PERUSAHAAN */}
+      <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <Reveal className="mx-auto max-w-[1280px]">
+          <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
+            {t("cp.values.label")}
+          </p>
+
+          <div className="grid gap-8 md:grid-cols-[1fr_1.3fr] md:items-end md:gap-16">
+            <h2 className="text-4xl font-semibold leading-tight sm:text-5xl">
+              {t("cp.values.title")}
+            </h2>
+            <p className="text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
+              {t("cp.values.desc")}
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2">
+            {values.map((value, i) => (
+              <Reveal key={value.nameKey} delay={i * 0.06} className="h-full">
+                <div className="h-full rounded-3xl border border-black/10 p-7 dark:border-white/10 sm:p-8">
+                  <div className="flex items-start gap-5">
+                    <span className="text-5xl font-black leading-none text-[#C9A87C] sm:text-6xl">
+                      {value.letter}
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-semibold sm:text-2xl">
+                        {t(value.nameKey)}
+                      </h3>
+                      <p className="mt-2 text-sm leading-7 text-neutral-500 dark:text-neutral-400">
+                        {t(value.descKey)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <ul className="mt-7 space-y-5 border-t border-black/10 pt-7 dark:border-white/10">
+                    {value.behaviors.map((behavior) => (
+                      <li key={behavior.titleKey}>
+                        <p className="text-sm font-semibold">
+                          {t(behavior.titleKey)}
+                        </p>
+                        <p className="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                          {t(behavior.descKey)}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* SEJARAH & LATAR BELAKANG */}
+      <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <Reveal className="mx-auto max-w-[1280px]">
+          <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
+            {t("cp.history.label")}
+          </p>
+
+          <div className="grid gap-8 md:grid-cols-[1fr_1.3fr] md:items-end md:gap-16">
+            <h2 className="text-4xl font-semibold leading-tight sm:text-5xl">
+              {t("cp.history.title")}
+            </h2>
+            <p className="text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
+              {t("cp.history.desc")}
+            </p>
+          </div>
+
+          <ol className="mt-12 space-y-8 border-l border-black/15 pl-6 dark:border-white/15 sm:mt-16 sm:pl-8">
+            {history.map((item) => (
+              <li key={item.year} className="relative">
+                <span className="absolute -left-5 top-1.5 h-2 w-2 rounded-full bg-[#C9A87C] sm:-left-7" />
+                <p className="text-sm font-semibold text-[#C9A87C]">
+                  {item.year}
+                </p>
+                <h3 className="mt-1 text-xl font-semibold sm:text-2xl">
+                  {t(item.titleKey)}
+                </h3>
+                <p className="mt-2 max-w-xl text-sm leading-7 text-neutral-500 dark:text-neutral-400">
+                  {t(item.descKey)}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </section>
 
       <SectionCurve from="main" to="card" />
@@ -182,17 +303,15 @@ export default function CompanyProfilePage() {
       <section className="bg-white px-5 py-20 dark:bg-[#14141A] sm:px-8 sm:py-24 lg:px-10 lg:py-28">
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-            Tim Kami
+            {t("cp.team.label")}
           </p>
 
           <div className="grid gap-8 md:grid-cols-[1fr_1.3fr] md:items-end md:gap-16">
             <h2 className="text-4xl font-semibold leading-tight sm:text-5xl">
-              Orang-orang di balik 4GENZ.
+              {t("cp.team.title")}
             </h2>
             <p className="text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
-              Tim lintas fungsi yang terdiri dari engineer, desainer, dan
-              pemecah masalah yang peduli pada pekerjaan — dan orang-orang yang
-              kami layani.
+              {t("cp.team.desc")}
             </p>
           </div>
 
@@ -201,16 +320,16 @@ export default function CompanyProfilePage() {
               const Icon = member.icon;
 
               return (
-                <Reveal key={member.role} delay={i * 0.08} className="h-full">
+                <Reveal key={member.roleKey} delay={i * 0.08} className="h-full">
                   <div className="h-full rounded-3xl border border-black/10 p-7 dark:border-white/10 sm:p-8">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C9A87C]/10">
                       <Icon className="text-[#C9A87C]" size={22} />
                     </div>
                     <h3 className="mt-6 text-xl font-semibold sm:text-2xl">
-                      {member.role}
+                      {t(member.roleKey)}
                     </h3>
                     <p className="mt-3 text-sm leading-7 text-neutral-500 dark:text-neutral-400">
-                      {member.desc}
+                      {t(member.descKey)}
                     </p>
                   </div>
                 </Reveal>

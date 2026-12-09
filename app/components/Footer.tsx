@@ -1,14 +1,17 @@
+"use client";
+
 import { Clock, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
+import { useI18n } from "@/lib/i18n";
 
 const quickLinks = [
-  { label: "Tentang", href: "/company-profile" },
-  { label: "Layanan", href: "/#services" },
-  { label: "Portofolio", href: "/#portfolio" },
-  { label: "Galeri", href: "/galeri" },
-  { label: "Keluhan", href: "/keluhan" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Kontak", href: "/#contact" },
+  { labelKey: "nav.tentang", href: "/company-profile" },
+  { labelKey: "nav.layanan", href: "/#services" },
+  { labelKey: "nav.portofolio", href: "/#portfolio" },
+  { labelKey: "nav.galeri", href: "/galeri" },
+  { labelKey: "nav.keluhan", href: "/keluhan" },
+  { labelKey: "nav.faq", href: "/#faq" },
+  { labelKey: "nav.kontak", href: "/#contact" },
 ];
 
 const socials = [
@@ -72,6 +75,8 @@ const socials = [
 ];
 
 export default function Footer() {
+  const { t } = useI18n();
+
   return (
     <footer className="border-t border-black/10 bg-[#F8F8F6] px-5 py-12 dark:border-white/10 dark:bg-[#0B0B0F] sm:px-8 sm:py-16 lg:px-10">
       <div className="mx-auto grid max-w-[1280px] gap-10 md:grid-cols-[1.4fr_1fr_1fr] lg:gap-16">
@@ -81,8 +86,7 @@ export default function Footer() {
             4GENZ<span className="text-[#C9A87C]">.</span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-neutral-500 dark:text-neutral-400">
-            Perusahaan teknologi independen yang membangun solusi digital
-            untuk generasi berikutnya.
+            {t("footer.desc")}
           </p>
 
           <div className="mt-6 flex gap-3">
@@ -103,16 +107,16 @@ export default function Footer() {
         {/* Quick links */}
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
-            Menu
+            {t("footer.menu")}
           </p>
           <ul className="mt-5 flex flex-col gap-3 text-sm text-neutral-600 dark:text-neutral-300">
             {quickLinks.map((link) => (
-              <li key={link.label}>
+              <li key={link.href}>
                 <Link
                   href={link.href}
                   className="transition hover:text-[#C9A87C]"
                 >
-                  {link.label}
+                  {t(link.labelKey)}
                 </Link>
               </li>
             ))}
@@ -122,7 +126,7 @@ export default function Footer() {
         {/* Contact info */}
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
-            Kontak
+            {t("footer.kontak")}
           </p>
           <ul className="mt-5 flex flex-col gap-4 text-sm text-neutral-600 dark:text-neutral-300">
             <li className="flex items-start gap-3">
@@ -136,19 +140,19 @@ export default function Footer() {
             </li>
             <li className="flex items-start gap-3">
               <MapPin size={18} className="mt-0.5 shrink-0 text-[#C9A87C]" />
-              <span>Alamat kantor Anda, Kota, Negara</span>
+              <span>{t("footer.alamat")}</span>
             </li>
             <li className="flex items-start gap-3">
               <Clock size={18} className="mt-0.5 shrink-0 text-[#C9A87C]" />
-              <span>Senin–Jumat, 09.00–17.00</span>
+              <span>{t("footer.jam")}</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="mx-auto mt-12 flex max-w-[1280px] flex-col justify-between gap-4 border-t border-black/10 pt-6 text-xs text-neutral-500 dark:border-white/10 dark:text-neutral-400 sm:flex-row sm:items-center">
-        <p>© 2026 4GENZ. Hak cipta dilindungi.</p>
-        <p>Membangun Solusi Digital untuk Generasi Berikutnya.</p>
+        <p>{t("footer.copyright")}</p>
+        <p>{t("footer.tagline")}</p>
       </div>
     </footer>
   );

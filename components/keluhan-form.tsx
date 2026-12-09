@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 
 type FormValues = {
   nama: string;
@@ -33,23 +34,26 @@ const initialValues: FormValues = {
 const inputClass =
   "w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-[#171717] outline-none transition placeholder:text-neutral-400 focus:border-[#C9A87C] dark:border-white/10 dark:bg-[#14141A] dark:text-[#F5F5F5]";
 
-function validate(values: FormValues): FormErrors {
+function validate(
+  values: FormValues,
+  t: (key: string) => string,
+): FormErrors {
   const errors: FormErrors = {};
 
-  if (!values.nama.trim()) errors.nama = "Nama lengkap wajib diisi.";
+  if (!values.nama.trim()) errors.nama = t("form.error.nama");
   if (!values.email.trim()) {
-    errors.email = "Email wajib diisi.";
+    errors.email = t("form.error.email.required");
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-    errors.email = "Format email tidak valid.";
+    errors.email = t("form.error.email.invalid");
   }
-  if (!values.kategori) errors.kategori = "Pilih kategori keluhan.";
-  if (!values.subjek.trim()) errors.subjek = "Subjek wajib diisi.";
+  if (!values.kategori) errors.kategori = t("form.error.kategori");
+  if (!values.subjek.trim()) errors.subjek = t("form.error.subjek");
   if (!values.deskripsi.trim()) {
-    errors.deskripsi = "Deskripsi keluhan wajib diisi.";
+    errors.deskripsi = t("form.error.deskripsi.required");
   } else if (values.deskripsi.trim().length < 20) {
-    errors.deskripsi = "Deskripsi minimal 20 karakter.";
+    errors.deskripsi = t("form.error.deskripsi.min");
   }
-  if (!values.setuju) errors.setuju = "Centang persetujuan data untuk melanjutkan.";
+  if (!values.setuju) errors.setuju = t("form.error.setuju");
 
   return errors;
 }
@@ -86,6 +90,7 @@ function Field({
 }
 
 export default function KeluhanForm() {
+  const { t } = useI18n();
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -105,9 +110,9 @@ export default function KeluhanForm() {
 
     setField("lampiran", file);
     if (file && !allowed.includes(file.type)) {
-      setErrors((prev) => ({ ...prev, lampiran: "Format harus JPG, PNG, atau PDF." }));
+      setErrors((prev) => ({ ...prev, lampiran: t("form.error.lampiran.format") }));
     } else if (file && file.size > 5 * 1024 * 1024) {
-      setErrors((prev) => ({ ...prev, lampiran: "Ukuran file maksimal 5MB." }));
+      setErrors((prev) => ({ ...prev, lampiran: t("form.error.lampiran.size") }));
     }
   }
 
@@ -115,7 +120,7 @@ export default function KeluhanForm() {
     e.preventDefault();
     setSubmitError(null);
 
-    const nextErrors = validate(values);
+    const nextErrors = validate(values, t);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
@@ -138,10 +143,10 @@ export default function KeluhanForm() {
         }),
       });
 
-      if (!res.ok) throw new Error("Gagal mengirim keluhan.");
+      if (!res.ok) throw new Error(t("form.error.submit"));
       setSubmitted(true);
     } catch {
-      setSubmitError("Terjadi kesalahan saat mengirim. Coba lagi beberapa saat.");
+      setSubmitError(t("form.error.generic"));
     } finally {
       setSubmitting(false);
     }
@@ -159,17 +164,16 @@ export default function KeluhanForm() {
       <div className="mx-auto max-w-[1280px] px-5 pb-24 sm:px-8 sm:pb-28 lg:px-10">
         <div className="mx-auto max-w-xl rounded-3xl border border-black/10 bg-white p-10 text-center dark:border-white/10 dark:bg-[#14141A]">
           <CheckCircle2 className="mx-auto size-12 text-[#C9A87C]" />
-          <h2 className="mt-6 text-2xl font-semibold">Terima kasih!</h2>
+          <h2 className="mt-6 text-2xl font-semibold">{t("form.success.title")}</h2>
           <p className="mt-3 text-sm leading-7 text-neutral-500 dark:text-neutral-400">
-            Keluhan Anda sudah kami terima. Tim kami akan menindaklanjutinya
-            melalui email yang Anda cantumkan.
+            {t("form.success.desc")}
           </p>
           <button
             type="button"
             onClick={resetForm}
             className="mt-8 rounded-full bg-[#C9A87C] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#B08D57]"
           >
-            Kirim keluhan lain
+            {t("form.success.again")}
           </button>
         </div>
       </div>
@@ -184,12 +188,12 @@ export default function KeluhanForm() {
         className="mx-auto max-w-3xl rounded-3xl border border-black/10 bg-white p-6 dark:border-white/10 dark:bg-[#14141A] sm:p-10"
       >
         <div className="grid gap-5 md:grid-cols-2">
-          <Field label="Nama Lengkap" htmlFor="nama" required error={errors.nama}>
+          <Field label={t("form.nama")} htmlFor="nama" required error={errors.nama}>
             <input
               id="nama"
               type="text"
               autoComplete="name"
-              placeholder="Nama Anda"
+              placeholder={t("form.nama.placeholder")}
               value={values.nama}
               onChange={(e) => setField("nama", e.target.value)}
               className={cn(inputClass, errors.nama && "border-red-500/60 focus:border-red-500")}
@@ -198,12 +202,12 @@ export default function KeluhanForm() {
             />
           </Field>
 
-          <Field label="Email" htmlFor="email" required error={errors.email}>
+          <Field label={t("form.email")} htmlFor="email" required error={errors.email}>
             <input
               id="email"
               type="email"
               autoComplete="email"
-              placeholder="nama@email.com"
+              placeholder={t("form.email.placeholder")}
               value={values.email}
               onChange={(e) => setField("email", e.target.value)}
               className={cn(inputClass, errors.email && "border-red-500/60 focus:border-red-500")}
@@ -212,19 +216,19 @@ export default function KeluhanForm() {
             />
           </Field>
 
-          <Field label="Nomor HP / WhatsApp" htmlFor="noHp">
+          <Field label={t("form.noHp")} htmlFor="noHp">
             <input
               id="noHp"
               type="tel"
               autoComplete="tel"
-              placeholder="08xx xxxx xxxx"
+              placeholder={t("form.noHp.placeholder")}
               value={values.noHp}
               onChange={(e) => setField("noHp", e.target.value)}
               className={inputClass}
             />
           </Field>
 
-          <Field label="Kategori Keluhan" htmlFor="kategori" required error={errors.kategori}>
+          <Field label={t("form.kategori")} htmlFor="kategori" required error={errors.kategori}>
             <select
               id="kategori"
               value={values.kategori}
@@ -238,17 +242,17 @@ export default function KeluhanForm() {
               aria-describedby={errors.kategori ? "kategori-error" : undefined}
             >
               <option value="" disabled>
-                Pilih kategori
+                {t("form.kategori.placeholder")}
               </option>
-              <option value="Layanan">Layanan</option>
-              <option value="Website">Website</option>
-              <option value="Produk">Produk</option>
-              <option value="Pembayaran">Pembayaran</option>
-              <option value="Lainnya">Lainnya</option>
+              <option value="Layanan">{t("form.kategori.layanan")}</option>
+              <option value="Website">{t("form.kategori.website")}</option>
+              <option value="Produk">{t("form.kategori.produk")}</option>
+              <option value="Pembayaran">{t("form.kategori.pembayaran")}</option>
+              <option value="Lainnya">{t("form.kategori.lainnya")}</option>
             </select>
           </Field>
 
-          <Field label="Tanggal Kejadian" htmlFor="tanggalKejadian">
+          <Field label={t("form.tanggal")} htmlFor="tanggalKejadian">
             <input
               id="tanggalKejadian"
               type="date"
@@ -259,11 +263,11 @@ export default function KeluhanForm() {
           </Field>
 
           <div className="md:col-span-2">
-            <Field label="Subjek" htmlFor="subjek" required error={errors.subjek}>
+            <Field label={t("form.subjek")} htmlFor="subjek" required error={errors.subjek}>
               <input
                 id="subjek"
                 type="text"
-                placeholder="Ringkasan singkat keluhan Anda"
+                placeholder={t("form.subjek.placeholder")}
                 value={values.subjek}
                 onChange={(e) => setField("subjek", e.target.value)}
                 className={cn(inputClass, errors.subjek && "border-red-500/60 focus:border-red-500")}
@@ -274,11 +278,11 @@ export default function KeluhanForm() {
           </div>
 
           <div className="md:col-span-2">
-            <Field label="Deskripsi Keluhan" htmlFor="deskripsi" required error={errors.deskripsi}>
+            <Field label={t("form.deskripsi")} htmlFor="deskripsi" required error={errors.deskripsi}>
               <textarea
                 id="deskripsi"
                 rows={5}
-                placeholder="Ceritakan kendala Anda secara detail..."
+                placeholder={t("form.deskripsi.placeholder")}
                 value={values.deskripsi}
                 onChange={(e) => setField("deskripsi", e.target.value)}
                 className={cn(
@@ -293,7 +297,7 @@ export default function KeluhanForm() {
           </div>
 
           <div className="md:col-span-2">
-            <Field label="Lampiran (opsional)" htmlFor="lampiran" error={errors.lampiran}>
+            <Field label={t("form.lampiran")} htmlFor="lampiran" error={errors.lampiran}>
               <input
                 id="lampiran"
                 type="file"
@@ -305,7 +309,7 @@ export default function KeluhanForm() {
               />
             </Field>
             <p className="mt-2 text-xs text-neutral-400">
-              JPG, PNG, atau PDF — maksimal 5MB.
+              {t("form.lampiran.hint")}
             </p>
           </div>
 
@@ -318,7 +322,7 @@ export default function KeluhanForm() {
                 className="mt-0.5 size-4 accent-[#C9A87C]"
               />
               <span>
-                Saya menyetujui data ini digunakan untuk menindaklanjuti keluhan.
+                {t("form.setuju")}
               </span>
             </label>
             {errors.setuju && (
@@ -336,10 +340,10 @@ export default function KeluhanForm() {
             >
               {submitting ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" /> Mengirim...
+                  <Loader2 className="size-4 animate-spin" /> {t("form.submitting")}
                 </>
               ) : (
-                "Kirim Keluhan"
+                t("form.submit")
               )}
             </button>
             {submitError && (
