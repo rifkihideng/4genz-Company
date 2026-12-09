@@ -5,6 +5,7 @@ import Footer from "@/app/components/Footer";
 import Reveal from "@/app/components/Reveal";
 import { Navbar } from "@/components/ui/navbar";
 import KeluhanForm from "@/components/keluhan-form";
+import { useI18n } from "@/lib/i18n";
 
 type CurveColor = "main" | "card" | "dark";
 
@@ -50,6 +51,8 @@ function SectionCurve({ from, to }: { from: CurveColor; to: CurveColor }) {
 }
 
 export default function KeluhanPage() {
+  const { t } = useI18n();
+
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F8F8F6] text-[#171717] dark:bg-[#0B0B0F] dark:text-[#F5F5F5]">
       {/* NAVBAR */}
@@ -59,14 +62,13 @@ export default function KeluhanPage() {
       <section className="bg-white px-5 py-16 dark:bg-[#14141A] sm:px-8 sm:py-20 lg:px-10 lg:py-24">
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-            Layanan / Keluhan
+            {t("keluhan.label")}
           </p>
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
-            Sampaikan keluhan Anda.
+            {t("keluhan.title")}
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
-            Ada kendala atau pengalaman yang kurang menyenangkan? Ceritakan di
-            sini — tim kami akan menindaklanjutinya secepat mungkin.
+            {t("keluhan.desc")}
           </p>
         </Reveal>
       </section>

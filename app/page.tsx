@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Code2, Globe2, Layers3 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -10,7 +10,7 @@ import Reveal from "./components/Reveal";
 import Testimonials from "./components/Testimonials";
 import Typewriter from "./components/Typewriter";
 import { Navbar } from "@/components/ui/navbar";
-import { LoadingScreen } from "@/components/ui/loading-screen";
+import { useI18n } from "@/lib/i18n";
 import { posts } from "@/app/lib/posts";
 
 type CurveColor = "main" | "card" | "dark";
@@ -59,58 +59,33 @@ function SectionCurve({ from, to }: { from: CurveColor; to: CurveColor }) {
 const services = [
   {
     number: "01",
-    title: "Pengembangan Perangkat Lunak",
-    description:
-      "Solusi perangkat lunak andal yang dirancang sesuai kebutuhan dan tujuan bisnis Anda.",
+    titleKey: "services.1.title",
+    descriptionKey: "services.1.desc",
     icon: Code2,
   },
   {
     number: "02",
-    title: "Pengembangan Website",
-    description:
-      "Website modern dan responsif yang menghubungkan brand dengan audiensnya.",
+    titleKey: "services.2.title",
+    descriptionKey: "services.2.desc",
     icon: Globe2,
   },
   {
     number: "03",
-    title: "Solusi Digital",
-    description:
-      "Pengalaman digital praktis yang mengubah tantangan kompleks menjadi peluang.",
+    titleKey: "services.3.title",
+    descriptionKey: "services.3.desc",
     icon: Layers3,
   },
 ];
 
 const faqs = [
-  {
-    question: "Berapa biaya sebuah proyek?",
-    answer:
-      "Setiap proyek berbeda. Biaya tergantung pada cakupan, fitur, dan tenggat waktu. Setelah panggilan penjajakan singkat, kami akan mengirimkan estimasi yang jelas tanpa biaya tersembunyi.",
-  },
-  {
-    question: "Bagaimana proses kerjanya?",
-    answer:
-      "Kami mulai dengan percakapan untuk memahami tujuan Anda, lalu lanjut ke desain, pengembangan, pengujian, dan peluncuran. Anda akan mendapat pembaruan rutin di setiap tahap.",
-  },
-  {
-    question: "Berapa lama pengerjaan proyek?",
-    answer:
-      "Landing page sederhana bisa selesai 1–2 minggu, sedangkan aplikasi web yang lebih besar biasanya 1–3 bulan. Kami akan menyepakati tenggat waktu yang realistis sebelum memulai.",
-  },
-  {
-    question: "Apakah ada dukungan setelah peluncuran?",
-    answer:
-      "Ya. Kami menyediakan paket pemeliharaan dan dukungan berkelanjutan agar produk Anda tetap aman, terbarui, dan berjalan lancar setelah diluncurkan.",
-  },
+  { questionKey: "faq.1.q", answerKey: "faq.1.a" },
+  { questionKey: "faq.2.q", answerKey: "faq.2.a" },
+  { questionKey: "faq.3.q", answerKey: "faq.3.a" },
+  { questionKey: "faq.4.q", answerKey: "faq.4.a" },
 ];
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  // Tampilkan loader hanya saat halaman pertama kali dimuat.
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 2500);
-    return () => clearTimeout(timer);
-  }, []);
+  const { t, lang } = useI18n();
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F8F8F6] text-[#171717] dark:bg-[#0B0B0F] dark:text-[#F5F5F5]">
@@ -128,28 +103,27 @@ export default function Home() {
           className="relative z-10 max-w-5xl"
         >
           <p className="mb-8 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:mb-9 sm:text-xs sm:tracking-[0.25em]">
-            <Typewriter text="Perusahaan Teknologi Independen" speed={70} delay={300} />
+            <Typewriter text={t("hero.badge")} speed={70} delay={300} />
           </p>
 
           <h1 className="text-[clamp(2.7rem,7.5vw,7.5rem)] font-semibold leading-[1.12]">
-            Membangun solusi
+            {t("hero.line1")}
             <br />
-            digital untuk
+            {t("hero.line2")}
             <br />
-            <span className="text-[#C9A87C]">generasi berikutnya.</span>
+            <span className="text-[#C9A87C]">{t("hero.line3")}</span>
           </h1>
 
           <div className="mt-9 flex flex-col justify-between gap-7 sm:mt-12 sm:gap-8 md:flex-row md:items-end">
             <p className="max-w-md text-sm leading-8 text-neutral-500 dark:text-neutral-400 sm:text-base sm:leading-9">
-              Kami mengubah ide menjadi pengalaman digital yang bermakna
-              melalui teknologi, kreativitas, dan kolaborasi.
+              {t("hero.desc")}
             </p>
 
             <a
               href="#about"
               className="flex w-fit items-center gap-3 text-sm font-semibold transition hover:text-[#C9A87C]"
             >
-              Jelajahi 4GENZ <ArrowUpRight size={18} />
+              {t("hero.cta")} <ArrowUpRight size={18} />
             </a>
           </div>
         </motion.div>
@@ -165,19 +139,16 @@ export default function Home() {
         <Reveal className="mx-auto grid max-w-[1280px] gap-10 md:grid-cols-2 md:gap-12">
           <div>
             <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-              01 / Tentang Kami
+              {t("about.label")}
             </p>
             <h2 className="text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
-              Teknologi dengan perspektif yang berbeda.
+              {t("about.title")}
             </h2>
           </div>
 
           <div className="flex flex-col justify-end">
             <p className="text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
-              4GENZ adalah perusahaan teknologi yang digerakkan oleh generasi
-              baru pemikir dan pembangun. Kami percaya teknologi harus membuat
-              segalanya lebih sederhana, menciptakan peluang, dan menghidupkan
-              ide.
+              {t("about.desc")}
             </p>
           </div>
         </Reveal>
@@ -192,11 +163,11 @@ export default function Home() {
       >
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-            02 / Layanan Kami
+            {t("services.label")}
           </p>
 
           <h2 className="mb-12 text-4xl font-semibold leading-tight sm:mb-16 sm:text-5xl md:text-7xl">
-            Layanan kami.
+            {t("services.title")}
           </h2>
 
           <div className="border-t border-black/15 dark:border-white/15">
@@ -213,11 +184,11 @@ export default function Home() {
                   </span>
 
                   <h3 className="text-xl font-medium tracking-tight sm:text-2xl md:text-3xl">
-                    {service.title}
+                    {t(service.titleKey)}
                   </h3>
 
                   <p className="max-w-sm text-sm leading-8 text-neutral-500 dark:text-neutral-400">
-                    {service.description}
+                    {t(service.descriptionKey)}
                   </p>
 
                   <Icon className="text-[#C9A87C]" size={22} />
@@ -235,19 +206,17 @@ export default function Home() {
         <Reveal className="mx-auto grid max-w-[1280px] gap-10 md:grid-cols-2 md:items-center md:gap-12">
           <div>
             <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-              03 / Pendekatan Kami
+              {t("approach.label")}
             </p>
 
             <h2 className="text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
-              Dari ide menuju dampak yang berarti.
+              {t("approach.title")}
             </h2>
           </div>
 
           <div className="border-l-2 border-[#C9A87C] pl-6 sm:pl-7">
             <p className="text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
-              Setiap solusi hebat dimulai dari pemahaman. Kami bekerja secara
-              kolaboratif, mengeksplorasi kemungkinan, dan membangun pengalaman
-              digital dengan tujuan yang jelas.
+              {t("approach.desc")}
             </p>
           </div>
         </Reveal>
@@ -262,21 +231,21 @@ export default function Home() {
       >
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-            04 / Karya Pilihan
+            {t("portfolio.label")}
           </p>
 
           <h2 className="max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl md:text-7xl">
-            Ide menjadi pengalaman nyata.
+            {t("portfolio.title")}
           </h2>
 
           <div className="mt-10 grid gap-5 sm:mt-16 sm:gap-6 md:grid-cols-2">
             <Reveal delay={0}>
               <div className="flex aspect-[5/4] flex-col justify-between bg-[#242A3A] p-6 text-white sm:p-8">
                 <span className="text-[10px] uppercase tracking-widest text-white/50 sm:text-xs">
-                  Tampilan Proyek / 01
+                  {t("portfolio.item1.tag")}
                 </span>
                 <p className="text-2xl font-medium sm:text-3xl">
-                  Kemungkinan kreatif.
+                  {t("portfolio.item1.title")}
                 </p>
               </div>
             </Reveal>
@@ -284,17 +253,17 @@ export default function Home() {
             <Reveal delay={0.1}>
               <div className="flex aspect-[5/4] flex-col justify-between bg-[#30352E] p-6 text-white sm:p-8">
                 <span className="text-[10px] uppercase tracking-widest text-white/50 sm:text-xs">
-                  Tampilan Proyek / 02
+                  {t("portfolio.item2.tag")}
                 </span>
                 <p className="text-2xl font-medium sm:text-3xl">
-                  Dirancang untuk dampak.
+                  {t("portfolio.item2.title")}
                 </p>
               </div>
             </Reveal>
           </div>
 
           <p className="mt-5 text-xs text-neutral-400 dark:text-neutral-500">
-            Pratinjau proyek masih placeholder.
+            {t("portfolio.placeholder")}
           </p>
         </Reveal>
       </section>
@@ -308,18 +277,18 @@ export default function Home() {
       >
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-            05 / Wawasan
+            {t("insights.label")}
           </p>
 
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <h2 className="text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
-              Pemikiran & wawasan.
+              {t("insights.title")}
             </h2>
             <a
               href="#contact"
               className="flex w-fit items-center gap-2 text-sm font-semibold transition hover:text-[#C9A87C]"
             >
-              Hubungi kami <ArrowUpRight size={18} />
+              {t("insights.cta")} <ArrowUpRight size={18} />
             </a>
           </div>
 
@@ -329,20 +298,20 @@ export default function Home() {
                 <article className="group flex h-full flex-col rounded-3xl border border-black/10 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C9A87C]/40 hover:shadow-xl dark:border-white/10 dark:hover:shadow-black/40 sm:p-8">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C]">
-                      {post.category}
+                      {lang === "id" ? post.category : post.categoryEn}
                     </span>
                     <span className="text-xs text-neutral-400">{post.date}</span>
                   </div>
 
                   <h3 className="mt-4 text-xl font-semibold leading-snug sm:text-2xl">
-                    {post.title}
+                    {lang === "id" ? post.title : post.titleEn}
                   </h3>
 
                   <a
                     href={`/insights/${post.slug}`}
                     className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold transition hover:text-[#C9A87C]"
                   >
-                    Baca selengkapnya{" "}
+                    {t("insights.readMore")}{" "}
                     <ArrowUpRight
                       size={16}
                       className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -366,21 +335,21 @@ export default function Home() {
       >
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="mb-8 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-            06 / Kontak
+            {t("contact.label")}
           </p>
 
           <h2 className="max-w-5xl text-[clamp(3rem,7.5vw,8rem)] font-semibold leading-[1.12]">
-            Punya ide?
+            {t("contact.line1")}
             <br />
-            Mari kita wujudkan
-            <span className="text-[#C9A87C]"> bersama.</span>
+            {t("contact.line2")}
+            <span className="text-[#C9A87C]"> {t("contact.line3")}</span>
           </h2>
 
           <a
             href="mailto:4genz.technology@gmail.com"
             className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#C9A87C] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#B08D57] sm:mt-12 sm:px-7 sm:py-5"
           >
-            Hubungi kami <ArrowUpRight size={18} />
+            {t("contact.cta")} <ArrowUpRight size={18} />
           </a>
 
           <p className="mt-4 text-xs text-neutral-400">
@@ -399,11 +368,11 @@ export default function Home() {
         <div className="mx-auto max-w-[1280px]">
           <Reveal>
             <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-              07 / FAQ
+              {t("faq.label")}
             </p>
 
             <h2 className="max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
-              Pertanyaan yang sering diajukan.
+              {t("faq.title")}
             </h2>
           </Reveal>
 
@@ -421,15 +390,15 @@ export default function Home() {
             <Reveal delay={0.15}>
               <div className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
                 {faqs.map((faq) => (
-                  <details key={faq.question} className="group py-6">
+                  <details key={faq.questionKey} className="group py-6">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium sm:text-xl">
-                      {faq.question}
+                      {t(faq.questionKey)}
                       <span className="text-2xl text-[#C9A87C] transition-transform group-open:rotate-45">
                         +
                       </span>
                     </summary>
                     <p className="mt-4 max-w-2xl text-sm leading-8 text-neutral-500 dark:text-neutral-400 sm:text-base">
-                      {faq.answer}
+                      {t(faq.answerKey)}
                     </p>
                   </details>
                 ))}
@@ -445,30 +414,27 @@ export default function Home() {
       <section className="px-5 py-20 text-center sm:px-8 sm:py-24 lg:px-10 lg:py-28">
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-            Mari berkolaborasi
+            {t("cta.label")}
           </p>
 
           <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
-            Siap membangun sesuatu bersama?
+            {t("cta.title")}
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-neutral-500 dark:text-neutral-400 sm:text-base">
-            Ceritakan ide Anda dan kami bantu wujudkan menjadi produk digital
-            yang nyata.
+            {t("cta.desc")}
           </p>
 
           <a
             href="#contact"
             className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#C9A87C] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#B08D57]"
           >
-            Mulai proyek <ArrowUpRight size={18} />
+            {t("cta.button")} <ArrowUpRight size={18} />
           </a>
         </Reveal>
       </section>
 
       <Footer />
-
-      <LoadingScreen isLoading={isLoading} minDuration={1500} />
     </main>
   );
 }

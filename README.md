@@ -95,16 +95,16 @@ npm run lint
 │   └── page.tsx             # Homepage
 ├── components/
 │   ├── keluhan-form.tsx     # Complaint form (client component)
+│   ├── prism-comet-preloader.tsx # Cinematic WebGL loading screen
+│   ├── prism-comet-demo.tsx # Preloader showcase demo (loop mode)
 │   └── ui/                  # Reusable UI primitives
-│       ├── loading-screen.tsx
-│       ├── rocket-loader.tsx
 │       ├── navbar.tsx
 │       ├── mobile-bottom-nav.tsx
 │       ├── not-found.tsx
 │       ├── security-incident.tsx
 │       ├── menu-toggle.tsx
 │       └── skiper39.tsx
-├── lib/                     # Utility functions
+├── lib/                     # Utility functions + i18n
 ├── public/                  # Static assets
 ├── next.config.ts
 └── package.json
@@ -112,26 +112,33 @@ npm run lint
 
 ## 🚀 Loading Screen
 
-The homepage shows a fullscreen animated rocket loader on first load, built from `components/ui/loading-screen.tsx` and `components/ui/rocket-loader.tsx`.
+The homepage shows a cinematic WebGL preloader on first load, built from `components/prism-comet-preloader.tsx`. A single fragment shader drives the load progress through four effect passes (fractal curtains → polar ring → flame → comet) before a star-shaped portal reveals the page.
 
-Props available on `<LoadingScreen>`:
+Props available on `<PrismCometPreloader>` (all optional):
 
-- `isLoading: boolean` — controls visibility
-- `minDuration?: number` — minimum visible time (default `1500` ms) to avoid flashing
-- `fadeDuration?: number` — fade-out duration (default `500` ms)
-- `title?: string` — text under the rocket (default `4GENZ`)
-- `description?: string` — tagline under the title (default `Membangun solusi digital untuk generasi berikutnya.`)
+- `children` — the page content revealed after loading
+- `loop` — showcase mode that never reveals
+- `progress` — real progress `0-100`; when omitted a simulated load runs
+- `durationMs` — simulated load duration (default `6500`)
+- `word` — wordmark under the portal (default `Prisma`)
+- `caption` — caption under the wordmark
+- `passes` — screen-reader labels for each pass
+- `palette` — `{ background, blue, violet, magenta, cyan, gold }` hex colors
+- `intensity`, `speed`, `quality`, `grid`, `hud`, `grain`, `fontFamily`, `height`, `onComplete`, `className`
 
 ```tsx
-import { LoadingScreen } from "@/components/ui/loading-screen";
+import PrismCometPreloader from "@/components/prism-comet-preloader";
 
-<LoadingScreen
-  isLoading={isLoading}
-  minDuration={1500}
-  title="4GENZ"
-  description="Membangun solusi digital untuk generasi berikutnya."
-/>;
+<PrismCometPreloader
+  word="4GENZ"
+  caption="Membangun solusi digital untuk generasi berikutnya."
+  durationMs={3200}
+>
+  <YourPage />
+</PrismCometPreloader>;
 ```
+
+A showcase demo is available at `/prism-demo` (`components/prism-comet-demo.tsx`).
 
 ## 📄 Dokumentasi
 

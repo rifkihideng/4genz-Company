@@ -1,23 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { CrowdCanvas } from "@/components/ui/skiper39";
 
 export default function AnimatedHeroBackground() {
-  const [showCrowd, setShowCrowd] = useState(false);
-
-  // Defer the canvas animation until after the first paint so it never
-  // competes with the hero text for the critical rendering path.
-  useEffect(() => {
-    const idle = window.requestIdleCallback?.(() => setShowCrowd(true));
-    if (idle === undefined) {
-      const timer = setTimeout(() => setShowCrowd(true), 300);
-      return () => clearTimeout(timer);
-    }
-    return () => cancelIdleCallback(idle);
-  }, []);
-
   return (
     <div
       className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -49,16 +34,6 @@ export default function AnimatedHeroBackground() {
           transition={{ duration: 2.8, delay: 0.3, ease: "easeInOut" }}
         />
       </svg>
-
-      {/* Walking crowd (GSAP canvas) */}
-      {showCrowd && (
-        <CrowdCanvas
-          src="https://cdn.21st.dev/assets/localized/abdb8990a7bef8c2f5af3e45f0a3c969c4b0603fba8be92e81347de4ea4e1ed7.png"
-          rows={15}
-          cols={7}
-          className="absolute bottom-0 left-0 h-full w-full"
-        />
-      )}
     </div>
   );
 }

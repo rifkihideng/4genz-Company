@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Building2, ClipboardList, Home, Images, Mail } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 const items = [
-  { label: "Beranda", href: "/", icon: Home },
-  { label: "Tentang", href: "/company-profile", icon: Building2 },
-  { label: "Galeri", href: "/galeri", icon: Images },
-  { label: "Keluhan", href: "/keluhan", icon: ClipboardList },
-  { label: "Kontak", href: "/#contact", icon: Mail },
+  { labelKey: "nav.beranda", href: "/", icon: Home },
+  { labelKey: "nav.tentang", href: "/company-profile", icon: Building2 },
+  { labelKey: "nav.galeri", href: "/galeri", icon: Images },
+  { labelKey: "nav.keluhan", href: "/keluhan", icon: ClipboardList },
+  { labelKey: "nav.kontak", href: "/#contact", icon: Mail },
 ];
 
 function isActive(href: string, pathname: string) {
@@ -20,6 +21,7 @@ function isActive(href: string, pathname: string) {
 
 export function MobileBottomNav() {
   const pathname = usePathname();
+  const { t } = useI18n();
 
   return (
     <nav
@@ -35,7 +37,7 @@ export function MobileBottomNav() {
 
         return (
           <Link
-            key={item.label}
+            key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={`flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] leading-none transition-colors ${
@@ -45,7 +47,7 @@ export function MobileBottomNav() {
             }`}
           >
             <Icon size={22} aria-hidden="true" />
-            <span>{item.label}</span>
+            <span>{t(item.labelKey)}</span>
           </Link>
         );
       })}
