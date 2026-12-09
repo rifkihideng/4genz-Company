@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
+import { MobileBottomNav } from "@/components/ui/mobile-bottom-nav";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -43,6 +44,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F8F8F6" },
     { media: "(prefers-color-scheme: dark)", color: "#0B0B0F" },
@@ -56,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${inter.variable} ${fraunces.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col pb-[4.5rem] sm:pb-0">
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -66,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="preconnect" href="https://cdn.21st.dev" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://cdn.21st.dev" />
         {children}
+        <MobileBottomNav />
       </body>
     </html>
   );
