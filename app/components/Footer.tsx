@@ -2,12 +2,12 @@ import { Clock, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 
 const quickLinks = [
-  { label: "Tentang", href: "/#about" },
-  { label: "Profil Perusahaan", href: "/company-profile" },
+  { label: "Tentang", href: "/company-profile" },
   { label: "Layanan", href: "/#services" },
   { label: "Portofolio", href: "/#portfolio" },
-  { label: "Wawasan", href: "/#insights" },
   { label: "Galeri", href: "/galeri" },
+  { label: "Keluhan", href: "/keluhan" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Kontak", href: "/#contact" },
 ];
 

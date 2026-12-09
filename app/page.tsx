@@ -9,8 +9,7 @@ import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
 import Testimonials from "./components/Testimonials";
 import Typewriter from "./components/Typewriter";
-import ThemeToggle from "./components/ThemeToggle";
-import { MenuToggle } from "@/components/ui/menu-toggle";
+import { Navbar } from "@/components/ui/navbar";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { posts } from "@/app/lib/posts";
 
@@ -81,17 +80,6 @@ const services = [
   },
 ];
 
-const navigation = [
-  { label: "Tentang", href: "/company-profile" },
-  { label: "Layanan", href: "#services" },
-  { label: "Portofolio", href: "#portfolio" },
-  { label: "Galeri", href: "/galeri" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Kontak", href: "#contact" },
-];
-
-
-
 const faqs = [
   {
     question: "Berapa biaya sebuah proyek?",
@@ -116,7 +104,6 @@ const faqs = [
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   // Tampilkan loader hanya saat halaman pertama kali dimuat.
@@ -128,66 +115,7 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F8F8F6] text-[#171717] dark:bg-[#0B0B0F] dark:text-[#F5F5F5]">
       {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#F8F8F6]/95 backdrop-blur dark:border-white/10 dark:bg-[#0B0B0F]/95">
-        <nav className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-10">
-          <a href="#" className="text-2xl font-black tracking-[-0.08em]">
-            4GENZ<span className="text-[#C9A87C]">.</span>
-          </a>
-
-          {/* DESKTOP MENU */}
-          <div className="hidden items-center gap-9 text-sm text-neutral-600 dark:text-neutral-300 md:flex">
-            {navigation.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="transition hover:text-[#C9A87C]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            <a
-              href="#contact"
-              className="hidden rounded-full bg-[#171717] px-4 py-3 text-xs text-white transition hover:bg-[#C9A87C] dark:bg-[#C9A87C] dark:hover:bg-[#B08D57] sm:inline-flex sm:px-5 sm:text-sm"
-            >
-              Hubungi Kami
-              <ArrowUpRight className="ml-2 inline" size={15} />
-            </a>
-
-            {/* MOBILE MENU BUTTON */}
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 transition hover:bg-black/5 dark:border-white/10 dark:hover:bg-white/10 md:hidden">
-              <MenuToggle
-                open={menuOpen}
-                onOpenChange={setMenuOpen}
-                className="size-6"
-                aria-label="Buka/tutup menu navigasi"
-                aria-expanded={menuOpen}
-              />
-            </div>
-          </div>
-        </nav>
-
-        {/* MOBILE MENU */}
-        {menuOpen && (
-          <div className="border-t border-black/10 bg-[#F8F8F6] px-6 py-6 dark:border-white/10 dark:bg-[#0B0B0F] md:hidden">
-            <div className="flex flex-col gap-6 text-sm font-medium">
-              {navigation.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="transition hover:text-[#C9A87C]"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-      </header>
+      <Navbar />
 
       {/* HERO */}
       <section className="relative mx-auto flex min-h-[620px] max-w-[1280px] items-center overflow-hidden px-5 py-20 sm:min-h-[680px] sm:px-8 sm:py-24 lg:px-10">
