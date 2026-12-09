@@ -17,11 +17,13 @@ Company profile website for **4GENZ**, an independent technology company. Built 
 
 ## ✨ Features
 
+- Fullscreen animated **rocket loading screen** on first page load
 - Landing page with hero, about, services, approach, portfolio, insights, and contact sections
 - Dedicated **Company Profile** page with vision, mission, values, and team
 - **Gallery** page (`/galeri`) to showcase work
 - **Insights / Blog** with dynamic post routes (`/insights/[slug]`)
 - Dark / light **theme toggle**
+- SEO metadata — Open Graph, Twitter cards, theme color, and per-page titles
 - Smooth animations with Framer Motion & GSAP
 - Fully responsive and accessible
 
@@ -85,12 +87,39 @@ npm run lint
 │   ├── layout.tsx
 │   └── page.tsx           # Homepage
 ├── components/ui/         # Reusable UI primitives
+│   ├── loading-screen.tsx # Fullscreen loading overlay
+│   ├── rocket-loader.tsx  # Animated rocket loader
+│   ├── menu-toggle.tsx    # Mobile menu toggle
+│   └── skiper39.tsx       # Crowd canvas wrapper
 ├── lib/                   # Utility functions
 ├── public/                # Static assets
 ├── next.config.ts
 └── package.json
 ```
 
-## 📄 License
+## � Loading Screen
+
+The homepage shows a fullscreen animated rocket loader on first load, built from `components/ui/loading-screen.tsx` and `components/ui/rocket-loader.tsx`.
+
+Props available on `<LoadingScreen>`:
+
+- `isLoading: boolean` — controls visibility
+- `minDuration?: number` — minimum visible time (default `1500` ms) to avoid flashing
+- `fadeDuration?: number` — fade-out duration (default `500` ms)
+- `title?: string` — text under the rocket (default `4GENZ`)
+- `description?: string` — tagline under the title (default `Membangun solusi digital untuk generasi berikutnya.`)
+
+```tsx
+import { LoadingScreen } from "@/components/ui/loading-screen";
+
+<LoadingScreen
+  isLoading={isLoading}
+  minDuration={1500}
+  title="4GENZ"
+  description="Membangun solusi digital untuk generasi berikutnya."
+/>;
+```
+
+## �📄 License
 
 Private project. All rights reserved.
