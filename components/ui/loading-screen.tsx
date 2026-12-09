@@ -86,7 +86,7 @@ export function LoadingScreen({
       aria-live="polite"
       aria-busy={isLoading}
       className={cn(
-        "fixed inset-0 z-[9999] transition-opacity ease-out",
+        "fixed inset-x-0 top-0 z-[9999] h-screen transition-opacity ease-out supports-[height:100dvh]:h-dvh",
         phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100",
         className,
       )}

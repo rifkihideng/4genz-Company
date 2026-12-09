@@ -82,7 +82,11 @@ h6 {
 }
 .loader {
   position: absolute; top: 50%; left: 50%;
-  width: 100px; height: 40px; margin: -20px 0 0 -50px;
+  width: 100px; height: 40px;
+  /* The rocket artwork extends to the right of this 100px box: the nose cone
+     (.face) sits at `right: -125px`, so the visual center is ~62.5px right of
+     the box center. Offset the box left to keep the rocket visually centered. */
+  margin: -20px 0 0 -112.5px;
   animation: speeder 0.4s linear infinite;
 }
 .loader > span {
