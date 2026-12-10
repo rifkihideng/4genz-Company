@@ -81,6 +81,28 @@ function buildArticleJsonLd(post: Post) {
   };
 }
 
+function buildBreadcrumbJsonLd(post: Post) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: `${siteUrl}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Wawasan",
+        item: `${siteUrl}/#insights`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: `${siteUrl}/insights/${post.slug}`,
+      },
+    ],
+  };
+}
+
 function ArticleSkeleton() {
   return (
     <main className="min-h-screen bg-[#F8F8F6] text-[#171717] dark:bg-[#0B0B0F] dark:text-[#F5F5F5]">
@@ -116,12 +138,17 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
   if (!post) notFound();
 
   const articleJsonLd = buildArticleJsonLd(post);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(post);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ArticleContent post={post} />
     </>

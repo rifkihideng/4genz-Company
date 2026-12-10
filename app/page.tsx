@@ -84,11 +84,89 @@ const faqs = [
   { questionKey: "faq.4.q", answerKey: "faq.4.a" },
 ];
 
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Berapa biaya sebuah proyek?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Setiap proyek berbeda. Biaya tergantung pada cakupan, fitur, dan tenggat waktu. Setelah panggilan penjajakan singkat, kami akan mengirimkan estimasi yang jelas tanpa biaya tersembunyi.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Bagaimana proses kerjanya?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Kami mulai dengan percakapan untuk memahami tujuan Anda, lalu lanjut ke desain, pengembangan, pengujian, dan peluncuran. Anda akan mendapat pembaruan rutin di setiap tahap.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Berapa lama pengerjaan proyek?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Landing page sederhana bisa selesai 1–2 minggu, sedangkan aplikasi web yang lebih besar biasanya 1–3 bulan. Kami akan menyepakati tenggat waktu yang realistis sebelum memulai.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Apakah ada dukungan setelah peluncuran?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Ya. Kami menyediakan paket pemeliharaan dan dukungan berkelanjutan agar produk Anda tetap aman, terbarui, dan berjalan lancar setelah diluncurkan.",
+          },
+        },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      name: "Layanan 4GENZ",
+      itemListElement: [
+        {
+          "@type": "Service",
+          position: 1,
+          name: "Pengembangan Perangkat Lunak",
+          description:
+            "Solusi perangkat lunak andal yang dirancang sesuai kebutuhan dan tujuan bisnis Anda.",
+          provider: { "@type": "Organization", name: "4GENZ" },
+        },
+        {
+          "@type": "Service",
+          position: 2,
+          name: "Pengembangan Website",
+          description:
+            "Website modern dan responsif yang menghubungkan brand dengan audiensnya.",
+          provider: { "@type": "Organization", name: "4GENZ" },
+        },
+        {
+          "@type": "Service",
+          position: 3,
+          name: "Solusi Digital",
+          description:
+            "Pengalaman digital praktis yang mengubah tantangan kompleks menjadi peluang.",
+          provider: { "@type": "Organization", name: "4GENZ" },
+        },
+      ],
+    },
+  ],
+};
+
 export default function Home() {
   const { t, lang } = useI18n();
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F8F8F6] text-[#171717] dark:bg-[#0B0B0F] dark:text-[#F5F5F5]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
+      />
+
       {/* NAVBAR */}
       <Navbar />
 

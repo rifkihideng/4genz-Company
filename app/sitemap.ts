@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/galeri", priority: 0.7, changeFrequency: "monthly" },
     { path: "/keluhan", priority: 0.5, changeFrequency: "yearly" },
     { path: "/security-incident", priority: 0.3, changeFrequency: "yearly" },
-    { path: "/demo", priority: 0.1, changeFrequency: "yearly" },
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
