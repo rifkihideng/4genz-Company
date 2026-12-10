@@ -141,9 +141,24 @@ export default function CompanyProfilePage() {
 
       <SectionCurve from="card" to="main" />
 
-      {/* COMPANY PROFILE CONTENT */}
-      <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-[1280px]">
+      {/* COMPANY PROFILE CONTENT (TENTANG) */}
+      <section className="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        {/* Background video */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            src="/about%20perusahaan.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0F]/40 via-transparent to-[#0B0B0F]/60" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <div className="grid gap-10 md:grid-cols-[1fr_1.3fr] md:items-start md:gap-16">
             {/* Logo + identity */}
             <motion.div
@@ -157,18 +172,8 @@ export default function CompanyProfilePage() {
                 alt="4GENZ TEAM logo"
                 width={200}
                 height={200}
-                className="mx-auto h-40 w-40 rounded-full border border-black/10 object-cover dark:border-white/10 sm:h-48 sm:w-48"
+                className="mx-auto h-44 w-44 rounded-full object-cover mix-blend-multiply dark:mix-blend-normal sm:h-52 sm:w-52"
               />
-              <p className="mt-8 text-3xl font-black tracking-[-0.08em]">
-                4GENZ<span className="text-[#C9A87C]">.</span>
-              </p>
-              <div className="mt-3 flex items-center justify-center gap-3">
-                <span className="h-px w-7 bg-[#C9A87C]" />
-                <span className="text-xs font-semibold tracking-[0.35em] text-neutral-500 dark:text-neutral-400">
-                  TEAM
-                </span>
-                <span className="h-px w-7 bg-[#C9A87C]" />
-              </div>
               <p className="mt-6 text-sm leading-7 text-neutral-500 dark:text-neutral-400">
                 {t("cp.role")}
               </p>
@@ -180,25 +185,25 @@ export default function CompanyProfilePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
             >
-              <p className="text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-10">
+              <p className="text-base leading-8 text-neutral-200 sm:text-lg sm:leading-10">
                 {t("cp.desc")}
               </p>
 
               <div className="mt-12 grid gap-5 sm:grid-cols-2">
-                <div className="rounded-2xl border border-black/10 p-7 dark:border-white/10">
+                <div className="rounded-2xl border border-white/15 bg-black/30 p-7 backdrop-blur-sm">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C]">
                     {t("cp.visi")}
                   </p>
-                  <p className="mt-4 text-sm leading-8 text-neutral-600 dark:text-neutral-300">
+                  <p className="mt-4 text-sm leading-8 text-neutral-200">
                     {t("cp.visi.desc")}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-black/10 p-7 dark:border-white/10">
+                <div className="rounded-2xl border border-white/15 bg-black/30 p-7 backdrop-blur-sm">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C]">
                     {t("cp.misi")}
                   </p>
-                  <p className="mt-4 text-sm leading-8 text-neutral-600 dark:text-neutral-300">
+                  <p className="mt-4 text-sm leading-8 text-neutral-200">
                     {t("cp.misi.desc")}
                   </p>
                 </div>
