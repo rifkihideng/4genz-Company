@@ -153,6 +153,10 @@ export default function CompanyProfilePage() {
             loop
             playsInline
             preload="metadata"
+            onEnded={(e) => {
+              e.currentTarget.currentTime = 0;
+              void e.currentTarget.play();
+            }}
           />
           <div className="absolute inset-0 bg-black/60" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0F]/40 via-transparent to-[#0B0B0F]/60" />
