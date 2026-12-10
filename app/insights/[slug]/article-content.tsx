@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Footer from "@/app/components/Footer";
+import Reveal from "@/app/components/Reveal";
 import { useI18n } from "@/lib/i18n";
 import type { Post } from "@/app/lib/posts";
 
@@ -31,23 +32,25 @@ export function ArticleContent({ post }: { post: Post }) {
       </header>
 
       {/* ARTICLE */}
-      <article className="mx-auto max-w-[760px] px-5 py-16 sm:px-8 sm:py-20">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
-          {category}
-        </p>
+      <Reveal>
+        <article className="mx-auto max-w-[760px] px-5 py-16 sm:px-8 sm:py-20">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
+            {category}
+          </p>
 
-        <h1 className="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">
-          {title}
-        </h1>
+          <h1 className="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">
+            {title}
+          </h1>
 
-        <p className="mt-4 text-sm text-neutral-400">{post.date}</p>
+          <p className="mt-4 text-sm text-neutral-400">{post.date}</p>
 
-        <div className="mt-10 space-y-6 text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-9">
-          {body.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
-        </div>
-      </article>
+          <div className="mt-10 space-y-6 text-base leading-8 text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-9">
+            {body.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+        </article>
+      </Reveal>
 
       <Footer />
     </main>
