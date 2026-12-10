@@ -17,16 +17,16 @@ Company profile website for **4GENZ**, an independent technology company. Built 
 
 ## ✨ Features
 
-- Fullscreen animated **rocket loading screen** on first page load
-- Landing page with hero, about, services, approach, portfolio, insights, and contact sections
-- Dedicated **Company Profile** page (`/company-profile`) with vision, mission, values, and team
+- Landing page (`/`) with fullscreen hero, background video, about, services, approach, portfolio, insights, testimonials, contact, and FAQ
+- **Bilingual ID/EN** with a language toggle (client-side dictionary in `lib/i18n.tsx`)
+- Dedicated **Company Profile** page (`/company-profile`) with vision, mission, values, team, and background video
 - **Gallery** page (`/galeri`) with an interactive carousel
 - **Insights / Blog** with dynamic post routes (`/insights/[slug]`)
 - **Customer complaint form** (`/keluhan`) with validation + API route (`/api/keluhan`)
-- Custom **404 page** and **security incident notice** (`/security-incident`)
+- Custom **404 page** and **security incident notice** (`/security-incident`, `noindex`)
 - Reusable **navbar** + **mobile bottom nav** (fixed bottom nav below 640px)
-- Dark / light **theme toggle**
-- SEO metadata — Open Graph, Twitter cards, theme color, and per-page titles
+- Dark / light **theme toggle** persisted to `localStorage`
+- SEO & PWA — per-page metadata, canonical URLs, Open Graph/Twitter cards with a 1200×630 OG image, JSON-LD (`Organization`, `WebSite`, `FAQPage`, `Service`, `Article`, `BreadcrumbList`), `sitemap.xml`, `robots.txt`, and a web app manifest
 - Smooth animations with Framer Motion & GSAP
 - Fully responsive and accessible
 
@@ -81,64 +81,51 @@ npm run lint
 ```
 .
 ├── app/
-│   ├── api/keluhan/         # Complaint form API route (POST)
-│   ├── company-profile/     # Company Profile page
-│   ├── components/          # Shared UI components
-│   ├── galeri/              # Gallery page
-│   ├── insights/            # Blog / Insights (dynamic routes)
-│   ├── keluhan/             # Complaint form page
-│   ├── security-incident/   # Security incident notice page
-│   ├── lib/                 # Data (posts, etc.)
+│   ├── api/keluhan/            # Complaint form API route (POST)
+│   ├── company-profile/        # Company Profile page
+│   ├── components/             # Page-scoped components (hero bg, footer, reveal…)
+│   ├── demo/                   # CurvedLine demo page (noindex)
+│   ├── galeri/                 # Gallery page
+│   ├── insights/[slug]/        # Blog / Insights (dynamic routes)
+│   ├── keluhan/                # Complaint form page
+│   ├── security-incident/      # Security incident notice page (noindex)
+│   ├── lib/                    # Blog post data
 │   ├── globals.css
-│   ├── layout.tsx
-│   ├── not-found.tsx        # Custom 404 page
-│   └── page.tsx             # Homepage
+│   ├── icon.jpeg               # Favicon (file convention)
+│   ├── layout.tsx              # Root layout + metadata + JSON-LD
+│   ├── manifest.ts             # PWA manifest
+│   ├── not-found.tsx           # Custom 404 page
+│   ├── page.tsx                # Homepage
+│   ├── robots.ts               # robots.txt
+│   └── sitemap.ts              # sitemap.xml
 ├── components/
-│   ├── keluhan-form.tsx     # Complaint form (client component)
-│   ├── prism-comet-preloader.tsx # Cinematic WebGL loading screen
-│   ├── prism-comet-demo.tsx # Preloader showcase demo (loop mode)
-│   └── ui/                  # Reusable UI primitives
+│   ├── demo.tsx                # CurvedLine demo UI
+│   ├── keluhan-form.tsx        # Complaint form (client component)
+│   └── ui/                     # Reusable UI primitives
 │       ├── navbar.tsx
 │       ├── mobile-bottom-nav.tsx
+│       ├── language-toggle.tsx
+│       ├── menu-toggle.tsx
 │       ├── not-found.tsx
 │       ├── security-incident.tsx
-│       ├── menu-toggle.tsx
+│       ├── curved-line.tsx
 │       └── skiper39.tsx
-├── lib/                     # Utility functions + i18n
-├── public/                  # Static assets
+├── lib/                        # i18n dictionary, site config, utils
+│   ├── i18n.tsx
+│   ├── site.ts
+│   └── utils.ts
+├── public/                     # Static assets (logo, OG image, icons, videos)
 ├── next.config.ts
 └── package.json
 ```
 
-## 🚀 Loading Screen
+## SEO & PWA
 
-The homepage shows a cinematic WebGL preloader on first load, built from `components/prism-comet-preloader.tsx`. A single fragment shader drives the load progress through four effect passes (fractal curtains → polar ring → flame → comet) before a star-shaped portal reveals the page.
-
-Props available on `<PrismCometPreloader>` (all optional):
-
-- `children` — the page content revealed after loading
-- `loop` — showcase mode that never reveals
-- `progress` — real progress `0-100`; when omitted a simulated load runs
-- `durationMs` — simulated load duration (default `6500`)
-- `word` — wordmark under the portal (default `Prisma`)
-- `caption` — caption under the wordmark
-- `passes` — screen-reader labels for each pass
-- `palette` — `{ background, blue, violet, magenta, cyan, gold }` hex colors
-- `intensity`, `speed`, `quality`, `grid`, `hud`, `grain`, `fontFamily`, `height`, `onComplete`, `className`
-
-```tsx
-import PrismCometPreloader from "@/components/prism-comet-preloader";
-
-<PrismCometPreloader
-  word="4GENZ"
-  caption="Membangun solusi digital untuk generasi berikutnya."
-  durationMs={3200}
->
-  <YourPage />
-</PrismCometPreloader>;
-```
-
-A showcase demo is available at `/prism-demo` (`components/prism-comet-demo.tsx`).
+- **Metadata:** per-page `title`/`description` using the `%s — 4GENZ` template, canonical URLs, and Open Graph / Twitter cards.
+- **OG image:** static 1200×630 image at `/og-image.png`.
+- **Structured data (JSON-LD):** `Organization` and `WebSite` globally; `FAQPage` + `Service` on the homepage; `Article` + `BreadcrumbList` on insight posts.
+- **Crawl & discovery:** `sitemap.xml` (`/sitemap.xml`), `robots.txt`, and `noindex` on internal pages (`/demo`, `/security-incident`).
+- **PWA:** `manifest.ts` with 192×192 / 512×512 PNG icons (`/icon-192.png`, `/icon-512.png`).
 
 ## 📄 Dokumentasi
 
