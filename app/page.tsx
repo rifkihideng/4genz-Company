@@ -93,7 +93,7 @@ export default function Home() {
       <Navbar />
 
       {/* HERO */}
-      <section className="relative mx-auto flex min-h-[620px] max-w-[1280px] items-center overflow-hidden px-5 py-20 sm:min-h-[680px] sm:px-8 sm:py-24 lg:px-10">
+      <section className="relative flex min-h-screen w-full items-center overflow-hidden">
         {/* Background video */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <video
@@ -113,17 +113,18 @@ export default function Home() {
 
         <AnimatedHeroBackground />
 
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="relative z-10 max-w-5xl"
+          className="max-w-5xl"
         >
           <p className="mb-8 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:mb-9 sm:text-xs sm:tracking-[0.25em]">
             <Typewriter text={t("hero.badge")} speed={70} delay={300} />
           </p>
 
-          <h1 className="text-[clamp(2.7rem,7.5vw,7.5rem)] font-semibold leading-[1.12]">
+          <h1 className="text-[clamp(1.6rem,7.5vw,7.5rem)] font-semibold leading-[1.12] text-white">
             {t("hero.line1")}
             <br />
             {t("hero.line2")}
@@ -132,18 +133,19 @@ export default function Home() {
           </h1>
 
           <div className="mt-9 flex flex-col justify-between gap-7 sm:mt-12 sm:gap-8 md:flex-row md:items-end">
-            <p className="max-w-md text-sm leading-8 text-neutral-500 dark:text-neutral-400 sm:text-base sm:leading-9">
+            <p className="max-w-md text-sm leading-8 text-neutral-200/90 sm:text-base sm:leading-9">
               {t("hero.desc")}
             </p>
 
             <a
               href="#about"
-              className="flex w-fit items-center gap-3 text-sm font-semibold transition hover:text-[#C9A87C]"
+              className="flex w-fit items-center gap-3 text-sm font-semibold text-white transition hover:text-[#C9A87C]"
             >
               {t("hero.cta")} <ArrowUpRight size={18} />
             </a>
           </div>
         </motion.div>
+        </div>
       </section>
 
       <SectionCurve from="main" to="card" />
@@ -188,28 +190,27 @@ export default function Home() {
           </h2>
 
           <div className="border-t border-black/15 dark:border-white/15">
-            {services.map((service) => {
+            {services.map((service, i) => {
               const Icon = service.icon;
 
               return (
-                <div
-                  key={service.number}
-                  className="grid gap-4 border-b border-black/15 py-8 dark:border-white/15 sm:gap-5 sm:py-10 md:grid-cols-[70px_1fr_1fr_40px] md:items-center"
-                >
-                  <span className="text-sm text-neutral-400">
-                    {service.number}
-                  </span>
+                <Reveal key={service.number} delay={i * 0.06}>
+                  <div className="grid gap-4 border-b border-black/15 py-8 dark:border-white/15 sm:gap-5 sm:py-10 md:grid-cols-[70px_1fr_1fr_40px] md:items-center">
+                    <span className="text-sm text-neutral-400">
+                      {service.number}
+                    </span>
 
-                  <h3 className="text-xl font-medium tracking-tight sm:text-2xl md:text-3xl">
-                    {t(service.titleKey)}
-                  </h3>
+                    <h3 className="text-xl font-medium tracking-tight sm:text-2xl md:text-3xl">
+                      {t(service.titleKey)}
+                    </h3>
 
-                  <p className="max-w-sm text-sm leading-8 text-neutral-500 dark:text-neutral-400">
-                    {t(service.descriptionKey)}
-                  </p>
+                    <p className="max-w-sm text-sm leading-8 text-neutral-500 dark:text-neutral-400">
+                      {t(service.descriptionKey)}
+                    </p>
 
-                  <Icon className="text-[#C9A87C]" size={22} />
-                </div>
+                    <Icon className="text-[#C9A87C]" size={22} />
+                  </div>
+                </Reveal>
               );
             })}
           </div>
@@ -309,24 +310,24 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:mt-16 sm:gap-5 md:grid-cols-2 lg:gap-6">
             {posts.map((post, i) => (
               <Reveal key={post.slug} delay={i * 0.08} className="h-full">
-                <article className="group flex h-full flex-col rounded-3xl border border-black/10 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C9A87C]/40 hover:shadow-xl dark:border-white/10 dark:hover:shadow-black/40 sm:p-8">
-                  <div className="flex items-center justify-between gap-3">
+                <article className="group flex h-full flex-col rounded-3xl border border-black/10 p-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C9A87C]/40 hover:shadow-xl dark:border-white/10 dark:hover:shadow-black/40 sm:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C]">
                       {lang === "id" ? post.category : post.categoryEn}
                     </span>
                     <span className="text-xs text-neutral-400">{post.date}</span>
                   </div>
 
-                  <h3 className="mt-4 text-xl font-semibold leading-snug sm:text-2xl">
+                  <h3 className="mt-3 text-base font-semibold leading-snug sm:text-2xl">
                     {lang === "id" ? post.title : post.titleEn}
                   </h3>
 
                   <a
                     href={`/insights/${post.slug}`}
-                    className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold transition hover:text-[#C9A87C]"
+                    className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-semibold transition hover:text-[#C9A87C] sm:text-sm"
                   >
                     {t("insights.readMore")}{" "}
                     <ArrowUpRight
@@ -355,7 +356,7 @@ export default function Home() {
             {t("contact.label")}
           </p>
 
-          <h2 className="max-w-5xl text-[clamp(3rem,7.5vw,8rem)] font-semibold leading-[1.12]">
+          <h2 className="max-w-5xl text-[clamp(1.7rem,7.5vw,8rem)] font-semibold leading-[1.12]">
             {t("contact.line1")}
             <br />
             {t("contact.line2")}
@@ -404,10 +405,14 @@ export default function Home() {
               />
             </Reveal>
 
-            <Reveal delay={0.15}>
-              <div className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
-                {faqs.map((faq) => (
-                  <details key={faq.questionKey} className="group py-6">
+            <div className="border-y border-black/10 dark:border-white/10">
+              {faqs.map((faq, i) => (
+                <Reveal
+                  key={faq.questionKey}
+                  delay={i * 0.04}
+                  className="border-b border-black/10 py-6 last:border-b-0 dark:border-white/10"
+                >
+                  <details className="group">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium sm:text-xl">
                       {t(faq.questionKey)}
                       <span className="text-2xl text-[#C9A87C] transition-transform group-open:rotate-45">
@@ -418,9 +423,9 @@ export default function Home() {
                       {t(faq.answerKey)}
                     </p>
                   </details>
-                ))}
-              </div>
-            </Reveal>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
