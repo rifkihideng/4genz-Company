@@ -50,14 +50,16 @@ export const metadata: Metadata = {
     title: "4GENZ Company",
     description:
       "4GENZ adalah perusahaan teknologi independen yang membangun solusi digital untuk generasi berikutnya.",
-    images: [{ url: "/logo-4genz.jpeg", alt: "4GENZ" }],
+    images: [
+      { url: "/og-image.png", width: 1200, height: 630, alt: "4GENZ" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "4GENZ Company",
     description:
       "4GENZ adalah perusahaan teknologi independen yang membangun solusi digital untuk generasi berikutnya.",
-    images: ["/logo-4genz.jpeg"],
+    images: ["/og-image.png"],
   },
 };
 
