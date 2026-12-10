@@ -3,6 +3,7 @@ import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { MobileBottomNav } from "@/components/ui/mobile-bottom-nav";
 import { LanguageProvider } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,6 +16,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "4GENZ Company",
     template: "%s — 4GENZ",
@@ -28,19 +30,34 @@ export const metadata: Metadata = {
     "pengembangan website",
     "solusi digital",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: "/logo-4genz.jpeg",
+    shortcut: "/logo-4genz.jpeg",
+    apple: "/logo-4genz.jpeg",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: "website",
     locale: "id_ID",
     siteName: "4GENZ",
+    url: siteUrl,
     title: "4GENZ Company",
     description:
       "4GENZ adalah perusahaan teknologi independen yang membangun solusi digital untuk generasi berikutnya.",
+    images: [{ url: "/logo-4genz.jpeg", alt: "4GENZ" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "4GENZ Company",
     description:
       "4GENZ adalah perusahaan teknologi independen yang membangun solusi digital untuk generasi berikutnya.",
+    images: ["/logo-4genz.jpeg"],
   },
 };
 
@@ -52,6 +69,21 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#F8F8F6" },
     { media: "(prefers-color-scheme: dark)", color: "#0B0B0F" },
   ],
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "4GENZ",
+  url: siteUrl,
+  logo: `${siteUrl}/logo-4genz.jpeg`,
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "4GENZ",
+  url: siteUrl,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -67,6 +99,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html:
               "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();",
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col pb-[4.5rem] sm:pb-0">

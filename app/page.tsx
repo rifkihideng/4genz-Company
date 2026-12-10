@@ -94,6 +94,23 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative flex min-h-screen w-full items-center overflow-hidden">
+        {/* Background video */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            src="/background%20layer.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onEnded={(e) => {
+              e.currentTarget.currentTime = 0;
+              void e.currentTarget.play();
+            }}
+          />
+        </div>
+
         <AnimatedHeroBackground />
 
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24 lg:px-10">

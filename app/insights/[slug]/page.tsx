@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArticleContent } from "./article-content";
-import { posts } from "@/app/lib/posts";
+import { posts, type Post } from "@/app/lib/posts";
+import { siteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -14,9 +15,69 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
+
+  if (!post) {
+    return { title: "Artikel" };
+  }
+
+  const description =
+    post.body[0].slice(0, 155).trimEnd() + (post.body[0].length > 155 ? "…" : "");
+  const published = toIsoDate(post.date);
+
   return {
-    title: post ? post.title : "Artikel",
-    description: post ? post.body[0] : undefined,
+    title: post.title,
+    description,
+    alternates: {
+      canonical: `/insights/${post.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description,
+      url: `/insights/${post.slug}`,
+      ...(published ? { publishedTime: published } : {}),
+    },
+  };
+}
+
+const monthMap: Record<string, string> = {
+  Jan: "01",
+  Feb: "02",
+  Mar: "03",
+  Apr: "04",
+  Mei: "05",
+  Jun: "06",
+  Jul: "07",
+  Agu: "08",
+  Sep: "09",
+  Okt: "10",
+  Nov: "11",
+  Des: "12",
+};
+
+function toIsoDate(date: string): string | null {
+  const [month, year] = date.split(" ");
+  const mm = monthMap[month];
+  if (!mm || !year) return null;
+  return `${year}-${mm}-01`;
+}
+
+function buildArticleJsonLd(post: Post) {
+  const published = toIsoDate(post.date);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.body[0],
+    ...(published ? { datePublished: published } : {}),
+    inLanguage: "id",
+    author: { "@type": "Organization", name: "4GENZ" },
+    publisher: {
+      "@type": "Organization",
+      name: "4GENZ",
+      logo: { "@type": "ImageObject", url: `${siteUrl}/logo-4genz.jpeg` },
+    },
+    mainEntityOfPage: `${siteUrl}/insights/${post.slug}`,
   };
 }
 
@@ -54,6 +115,16 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  return <ArticleContent post={post} />;
+  const articleJsonLd = buildArticleJsonLd(post);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <ArticleContent post={post} />
+    </>
+  );
 }
 
