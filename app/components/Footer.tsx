@@ -79,9 +79,9 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-black/10 bg-[#F8F8F6] px-5 py-12 dark:border-white/10 dark:bg-[#0B0B0F] sm:px-8 sm:py-16 lg:px-10">
-      <div className="mx-auto grid max-w-[1280px] gap-10 md:grid-cols-[1.4fr_1fr_1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-[1280px] gap-12 md:grid-cols-12 md:gap-8">
         {/* Brand */}
-        <div>
+        <div className="md:col-span-5">
           <Link href="/" className="text-2xl font-black tracking-[-0.08em]">
             4GENZ<span className="text-[#C9A87C]">.</span>
           </Link>
@@ -105,7 +105,7 @@ export default function Footer() {
         </div>
 
         {/* Quick links */}
-        <div>
+        <nav className="md:col-span-3" aria-label={t("footer.menu")}>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
             {t("footer.menu")}
           </p>
@@ -121,10 +121,10 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         {/* Contact info */}
-        <div>
+        <div className="md:col-span-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
             {t("footer.kontak")}
           </p>
@@ -133,7 +133,7 @@ export default function Footer() {
               <Mail size={18} className="mt-0.5 shrink-0 text-[#C9A87C]" />
               <a
                 href="mailto:4genz.technology@gmail.com"
-                className="transition hover:text-[#C9A87C]"
+                className="break-all transition hover:text-[#C9A87C]"
               >
                 4genz.technology@gmail.com
               </a>

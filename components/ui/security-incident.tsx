@@ -1,5 +1,6 @@
 "use client";
 
+import Reveal from "@/app/components/Reveal";
 import { useI18n } from "@/lib/i18n";
 
 interface SecurityIncidentProps {
@@ -24,10 +25,11 @@ export const SecurityIncident = ({
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-zinc-50 px-6 py-12 dark:bg-black">
-      <section
-        role="alert"
-        className="w-full max-w-xl rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-10 dark:border-zinc-800 dark:bg-zinc-950"
-      >
+      <Reveal className="w-full max-w-xl">
+        <section
+          role="alert"
+          className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-10 dark:border-zinc-800 dark:bg-zinc-950"
+        >
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-red-600 dark:border-red-900 dark:bg-red-950/50 dark:text-red-400">
           <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -80,7 +82,8 @@ export const SecurityIncident = ({
             {t("sec.updated")} {updatedAt}
           </p>
         )}
-      </section>
+        </section>
+      </Reveal>
     </main>
   );
 };
