@@ -293,24 +293,24 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:mt-16 sm:gap-5 md:grid-cols-2 lg:gap-6">
             {posts.map((post, i) => (
               <Reveal key={post.slug} delay={i * 0.08} className="h-full">
-                <article className="group flex h-full flex-col rounded-3xl border border-black/10 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C9A87C]/40 hover:shadow-xl dark:border-white/10 dark:hover:shadow-black/40 sm:p-8">
-                  <div className="flex items-center justify-between gap-3">
+                <article className="group flex h-full flex-col rounded-3xl border border-black/10 p-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C9A87C]/40 hover:shadow-xl dark:border-white/10 dark:hover:shadow-black/40 sm:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C]">
                       {lang === "id" ? post.category : post.categoryEn}
                     </span>
                     <span className="text-xs text-neutral-400">{post.date}</span>
                   </div>
 
-                  <h3 className="mt-4 text-xl font-semibold leading-snug sm:text-2xl">
+                  <h3 className="mt-3 text-base font-semibold leading-snug sm:text-2xl">
                     {lang === "id" ? post.title : post.titleEn}
                   </h3>
 
                   <a
                     href={`/insights/${post.slug}`}
-                    className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold transition hover:text-[#C9A87C]"
+                    className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-semibold transition hover:text-[#C9A87C] sm:text-sm"
                   >
                     {t("insights.readMore")}{" "}
                     <ArrowUpRight
