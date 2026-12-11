@@ -234,6 +234,9 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     "keluhan.title": "Sampaikan keluhan Anda.",
     "keluhan.desc":
       "Ada kendala atau pengalaman yang kurang menyenangkan? Ceritakan di sini — tim kami akan menindaklanjutinya secepat mungkin.",
+    "keluhan.image.badge": "Layanan Pelanggan",
+    "keluhan.image.caption":
+      "Tim kami siap mendengarkan dan menindaklanjuti keluhan Anda.",
     "form.nama": "Nama Lengkap",
     "form.nama.placeholder": "Nama Anda",
     "form.email": "Email",
@@ -506,6 +509,9 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     "keluhan.title": "Share your complaint.",
     "keluhan.desc":
       "Having trouble or an unpleasant experience? Tell us here and our team will follow up as soon as possible.",
+    "keluhan.image.badge": "Customer Service",
+    "keluhan.image.caption":
+      "Our team is ready to listen and follow up on your feedback.",
     "form.nama": "Full Name",
     "form.nama.placeholder": "Your name",
     "form.email": "Email",
