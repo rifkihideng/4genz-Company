@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, Code2, Globe2, Layers3 } from "lucide-react";
 import { motion } from "framer-motion";
 import AnimatedHeroBackground from "./components/AnimatedHeroBackground";
+import BackgroundVideo from "./components/BackgroundVideo";
 import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
 import Testimonials from "./components/Testimonials";
@@ -174,18 +175,9 @@ export default function Home() {
       <section className="relative flex min-h-screen w-full items-center overflow-hidden">
         {/* Background video */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <video
-            className="absolute inset-0 h-full w-full object-cover"
+          <BackgroundVideo
             src="/background%20layer.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            onEnded={(e) => {
-              e.currentTarget.currentTime = 0;
-              void e.currentTarget.play();
-            }}
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
 
