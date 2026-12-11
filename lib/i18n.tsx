@@ -30,7 +30,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
       "Perusahaan teknologi independen yang membangun solusi digital untuk generasi berikutnya.",
     "footer.menu": "Menu",
     "footer.kontak": "Kontak",
-    "footer.alamat": "Alamat kantor Anda, Kota, Negara",
+    "footer.alamat": "Jl. Jalur Sutera Bar. Alam Sutera No.38K 7th Floor, RT.003/RW.006",
     "footer.jam": "Senin–Jumat, 09.00–17.00",
     "footer.copyright": "© 2026 4GENZ. Hak cipta dilindungi.",
     "footer.tagline": "Membangun Solusi Digital untuk Generasi Berikutnya.",
@@ -86,6 +86,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     "insights.cta": "Hubungi kami",
     "insights.readMore": "Baca selengkapnya",
     "insights.back": "Kembali ke Wawasan",
+    "insights.toc": "Daftar Isi",
 
     // Testimoni
     "testimonials.label": "Testimoni",
@@ -233,6 +234,9 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     "keluhan.title": "Sampaikan keluhan Anda.",
     "keluhan.desc":
       "Ada kendala atau pengalaman yang kurang menyenangkan? Ceritakan di sini — tim kami akan menindaklanjutinya secepat mungkin.",
+    "keluhan.image.badge": "Layanan Pelanggan",
+    "keluhan.image.caption":
+      "Tim kami siap mendengarkan dan menindaklanjuti keluhan Anda.",
     "form.nama": "Nama Lengkap",
     "form.nama.placeholder": "Nama Anda",
     "form.email": "Email",
@@ -314,7 +318,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
       "An independent technology company building digital solutions for the next generation.",
     "footer.menu": "Menu",
     "footer.kontak": "Contact",
-    "footer.alamat": "Your office address, City, Country",
+    "footer.alamat": "Jl. Jalur Sutera Bar. Alam Sutera No.38K 7th Floor, RT.003/RW.006",
     "footer.jam": "Monday–Friday, 09.00–17.00",
     "footer.copyright": "© 2026 4GENZ. All rights reserved.",
     "footer.tagline": "Building Digital Solutions for the Next Generation.",
@@ -364,6 +368,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     "insights.cta": "Contact us",
     "insights.readMore": "Read more",
     "insights.back": "Back to Insights",
+    "insights.toc": "On this page",
 
     "testimonials.label": "Testimonials",
     "testimonials.title": "What they say about 4GENZ.",
@@ -504,6 +509,9 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     "keluhan.title": "Share your complaint.",
     "keluhan.desc":
       "Having trouble or an unpleasant experience? Tell us here and our team will follow up as soon as possible.",
+    "keluhan.image.badge": "Customer Service",
+    "keluhan.image.caption":
+      "Our team is ready to listen and follow up on your feedback.",
     "form.nama": "Full Name",
     "form.nama.placeholder": "Your name",
     "form.email": "Email",

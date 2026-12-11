@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import BackgroundVideo from "./BackgroundVideo";
 
 export default function AnimatedHeroBackground() {
   return (
@@ -9,14 +10,9 @@ export default function AnimatedHeroBackground() {
       aria-hidden="true"
     >
       {/* Background video */}
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
+      <BackgroundVideo
         src="/background%20layer.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover"
       />
 
       {/* Dark overlay for text readability */}

@@ -21,15 +21,19 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-space-grotesk);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 h1,
@@ -38,7 +42,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-fraunces), var(--font-inter), serif;
+  font-family: var(--font-space-grotesk), var(--font-jakarta), sans-serif;
 }
 
 /* ------------------------------------------------------------------ */

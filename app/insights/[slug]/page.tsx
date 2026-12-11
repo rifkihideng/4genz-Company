@@ -21,7 +21,8 @@ export async function generateMetadata({
   }
 
   const description =
-    post.body[0].slice(0, 155).trimEnd() + (post.body[0].length > 155 ? "…" : "");
+    post.sections[0].paragraphs[0].slice(0, 155).trimEnd() +
+    (post.sections[0].paragraphs[0].length > 155 ? "…" : "");
   const published = toIsoDate(post.date);
 
   return {
@@ -68,7 +69,7 @@ function buildArticleJsonLd(post: Post) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.body[0],
+    description: post.sections[0].paragraphs[0],
     ...(published ? { datePublished: published } : {}),
     inLanguage: "id",
     author: { "@type": "Organization", name: "4GENZ" },

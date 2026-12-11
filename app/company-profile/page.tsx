@@ -4,6 +4,7 @@ import { useId } from "react";
 import Image from "next/image";
 import { Code2, Compass, Palette } from "lucide-react";
 import { motion } from "framer-motion";
+import BackgroundVideo from "../components/BackgroundVideo";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
 import { Navbar } from "@/components/ui/navbar";
@@ -131,7 +132,7 @@ export default function CompanyProfilePage() {
       <Navbar activeHref="/company-profile" />
 
       {/* PAGE HEADER */}
-      <section className="bg-white px-5 py-16 dark:bg-[#14141A] sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+      <section className="bg-white px-5 pb-16 pt-24 dark:bg-[#14141A] sm:px-8 sm:pb-20 sm:pt-28 lg:px-10 lg:pb-24 lg:pt-32">
         <Reveal className="mx-auto max-w-[1280px]">
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
             {t("cp.header")}
@@ -145,18 +146,9 @@ export default function CompanyProfilePage() {
       <section className="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
         {/* Background video */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <video
-            className="absolute inset-0 h-full w-full object-cover"
+          <BackgroundVideo
             src="/about%20perusahaan.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            onEnded={(e) => {
-              e.currentTarget.currentTime = 0;
-              void e.currentTarget.play();
-            }}
+            className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-black/60" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0F]/40 via-transparent to-[#0B0B0F]/60" />
