@@ -182,17 +182,17 @@ export default function KeluhanForm() {
 
   return (
     <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
-      <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-stretch">
+      <div className="grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)] gap-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:items-stretch sm:gap-10">
         {/* Gambar customer service */}
         <div>
-          <div className="relative h-64 overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 sm:h-80 md:h-full md:min-h-[560px]">
+          <div className="relative h-full min-h-[480px] overflow-hidden rounded-3xl border border-black/10 dark:border-white/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/keluhan.jpg"
               alt="Customer service dengan headset"
-              className="absolute inset-0 h-full w-full object-cover object-top md:object-center"
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 pt-14 sm:p-8 sm:pt-20">
+            <div className="absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 pt-14 sm:block sm:p-8 sm:pt-20">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A87C]">
                 {t("keluhan.image.badge")}
               </p>
@@ -206,7 +206,7 @@ export default function KeluhanForm() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="rounded-3xl border border-black/10 bg-white p-6 dark:border-white/10 dark:bg-[#14141A] sm:p-10"
+          className="rounded-3xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-[#14141A] sm:p-10"
         >
         <div className="grid gap-5 md:grid-cols-2">
           <Field label={t("form.nama")} htmlFor="nama" required error={errors.nama}>
