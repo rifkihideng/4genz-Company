@@ -199,9 +199,9 @@ export const posts: Post[] = [
       "Memilih untuk tidak menampilkan sesuatu sering kali lebih sulit daripada menambahkan semuanya.",
     quoteEn:
       "Choosing not to show something is often harder than adding everything.",
-    image: "/illustrations/design.svg",
-    imageAlt: "Ilustrasi komposisi minimalis lingkaran dan persegi",
-    imageAltEn: "Minimalist composition of a circle and a square",
+    image: "/images/artikel/design.jpg",
+    imageAlt: "Meja kerja minimalis dengan monitor, tanaman, dan cahaya matahari",
+    imageAltEn: "Minimalist workspace with a monitor, a plant, and sunlight",
     sections: [
       {
         heading: "Kejelasan di atas segalanya",
@@ -278,9 +278,9 @@ export const posts: Post[] = [
       "Disiplin untuk berkata 'belum saatnya' adalah bagian dari pekerjaan.",
     quoteEn:
       "The discipline to say 'not yet' is part of the job.",
-    image: "/illustrations/mvp.svg",
-    imageAlt: "Ilustrasi target dengan panah",
-    imageAltEn: "Target illustration with an arrow",
+    image: "/images/artikel/mvp.jpg",
+    imageAlt: "Tim startup memegang tablet bertuliskan STARTUP",
+    imageAltEn: "A startup team holding a tablet that reads STARTUP",
     sections: [
       {
         heading: "Minggu 1: riset dan validasi",

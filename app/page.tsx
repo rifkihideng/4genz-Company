@@ -169,7 +169,7 @@ export default function Home() {
       />
 
       {/* NAVBAR */}
-      <Navbar />
+      <Navbar transparent />
 
       {/* HERO */}
       <section className="relative flex min-h-screen w-full items-center overflow-hidden">

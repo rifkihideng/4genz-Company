@@ -132,7 +132,7 @@ export default function CompanyProfilePage() {
       <Navbar activeHref="/company-profile" />
 
       {/* PAGE HEADER */}
-      <section className="bg-white px-5 py-16 dark:bg-[#14141A] sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+      <section className="bg-white px-5 pb-16 pt-24 dark:bg-[#14141A] sm:px-8 sm:pb-20 sm:pt-28 lg:px-10 lg:pb-24 lg:pt-32">
         <Reveal className="mx-auto max-w-[1280px]">
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
             {t("cp.header")}

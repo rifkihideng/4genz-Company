@@ -59,7 +59,7 @@ export default function KeluhanPage() {
       <Navbar activeHref="/keluhan" />
 
       {/* PAGE HEADER */}
-      <section className="bg-white px-5 py-16 dark:bg-[#14141A] sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+      <section className="bg-white px-5 pb-16 pt-24 dark:bg-[#14141A] sm:px-8 sm:pb-20 sm:pt-28 lg:px-10 lg:pb-24 lg:pt-32">
         <Reveal className="mx-auto max-w-[1280px]">
           <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A87C] sm:text-xs">
             {t("keluhan.label")}
