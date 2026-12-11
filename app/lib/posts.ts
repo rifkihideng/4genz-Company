@@ -357,9 +357,9 @@ export const posts: Post[] = [
       "Backup yang tidak bisa dipulihkan sama sekali tidak berguna.",
     quoteEn:
       "A backup that cannot be restored is worthless.",
-    image: "/illustrations/security.svg",
-    imageAlt: "Ilustrasi perisai dengan tanda centang",
-    imageAltEn: "Shield illustration with a checkmark",
+    image: "/images/artikel/security.jpg",
+    imageAlt: "Workstation keamanan dengan terminal hijau di dua monitor",
+    imageAltEn: "Security workstation with green terminal on two monitors",
     sections: [
       {
         heading: "Mengapa keamanan dasar penting",
@@ -434,9 +434,9 @@ export const posts: Post[] = [
       "Otomasi yang hanya dimengerti satu orang akan menjadi beban ketika orang itu pergi.",
     quoteEn:
       "An automation only one person understands becomes a burden the day that person leaves.",
-    image: "/illustrations/automation.svg",
-    imageAlt: "Ilustrasi roda gigi yang saling terhubung",
-    imageAltEn: "Interconnected gears illustration",
+    image: "/images/artikel/automation.jpg",
+    imageAlt: "Lengan robot industri di laboratorium otomasi",
+    imageAltEn: "Industrial robotic arms in an automation lab",
     sections: [
       {
         heading: "Mulai dengan pemetaan",
