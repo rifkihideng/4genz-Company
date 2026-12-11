@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import Image from "next/image";
 import { Code2, Compass, Palette } from "lucide-react";
 import { motion } from "framer-motion";
@@ -124,6 +124,42 @@ const team = [
 
 export default function CompanyProfilePage() {
   const { t } = useI18n();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const forceLoop = () => {
+      if (!video.loop) video.loop = true;
+    };
+
+    const handleEnded = () => {
+      video.currentTime = 0;
+      void video.play().catch(() => {});
+    };
+
+    const handlePause = () => {
+      if (!video.ended) void video.play().catch(() => {});
+    };
+
+    video.loop = true;
+    video.addEventListener("ended", handleEnded);
+    video.addEventListener("pause", handlePause);
+    video.addEventListener("timeupdate", forceLoop);
+
+    const observer = new MutationObserver(() => {
+      if (!video.loop) video.loop = true;
+    });
+    observer.observe(video, { attributes: true, attributeFilter: ["loop"] });
+
+    return () => {
+      video.removeEventListener("ended", handleEnded);
+      video.removeEventListener("pause", handlePause);
+      video.removeEventListener("timeupdate", forceLoop);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F8F8F6] text-[#171717] dark:bg-[#0B0B0F] dark:text-[#F5F5F5]">
@@ -146,6 +182,7 @@ export default function CompanyProfilePage() {
         {/* Background video */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <video
+            ref={videoRef}
             className="absolute inset-0 h-full w-full object-cover"
             src="/about%20perusahaan.mp4"
             autoPlay
@@ -153,10 +190,6 @@ export default function CompanyProfilePage() {
             loop
             playsInline
             preload="metadata"
-            onEnded={(e) => {
-              e.currentTarget.currentTime = 0;
-              void e.currentTarget.play();
-            }}
           />
           <div className="absolute inset-0 bg-black/60" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0F]/40 via-transparent to-[#0B0B0F]/60" />
