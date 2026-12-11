@@ -182,15 +182,15 @@ export default function KeluhanForm() {
 
   return (
     <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch">
+      <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-stretch">
         {/* Gambar customer service */}
         <div>
-          <div className="relative h-64 overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 sm:h-80 lg:h-full lg:min-h-[560px]">
+          <div className="relative h-64 overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 sm:h-80 md:h-full md:min-h-[560px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/keluhan.jpg"
               alt="Customer service dengan headset"
-              className="absolute inset-0 h-full w-full object-cover object-top lg:object-center"
+              className="absolute inset-0 h-full w-full object-cover object-top md:object-center"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 pt-14 sm:p-8 sm:pt-20">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A87C]">
