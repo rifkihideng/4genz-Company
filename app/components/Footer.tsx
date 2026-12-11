@@ -61,7 +61,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1280px] gap-12 md:grid-cols-12 md:gap-8">
         {/* Brand */}
         <div className="md:col-span-5">
-          <Link href="/" className="text-2xl font-black tracking-[-0.08em]">
+          <Link href="/" className="font-display text-2xl font-black tracking-[-0.08em]">
             4GENZ<span className="text-[#C9A87C]">.</span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-neutral-500 dark:text-neutral-400">

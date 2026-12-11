@@ -49,7 +49,7 @@ export function Navbar({
       <nav className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-10">
         <Link
           href="/"
-          className={`text-2xl font-black tracking-[-0.08em] ${overHero ? "text-white" : ""}`}
+          className={`font-display text-2xl font-black tracking-[-0.08em] ${overHero ? "text-white" : ""}`}
         >
           4GENZ<span className="text-[#C9A87C]">.</span>
         </Link>

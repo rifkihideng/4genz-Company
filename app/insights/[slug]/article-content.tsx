@@ -27,7 +27,7 @@ export function ArticleContent({ post }: { post: Post }) {
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-black/10 bg-[#F8F8F6]/95 backdrop-blur dark:border-white/10 dark:bg-[#0B0B0F]/95">
         <nav className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
-          <Link href="/" className="text-2xl font-black tracking-[-0.08em]">
+          <Link href="/" className="font-display text-2xl font-black tracking-[-0.08em]">
             4GENZ<span className="text-[#C9A87C]">.</span>
           </Link>
 
